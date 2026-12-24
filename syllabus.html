@@ -1,0 +1,372 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js light">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Syllabus - UCSD GenAI and Programming WI27</title>
+        <!-- Custom HTML head -->
+<link rel="stylesheet" type="text/css" href="js/asciinema-player.css" />
+<script src="js/asciinema-player.min.js"></script>
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff" />
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="src/css/margin-notes.css">
+        <link rel="stylesheet" href="src/css/chat.css">
+    </head>
+    <body>
+        <!-- Provide site root to javascript -->
+        <script type="text/javascript">
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script type="text/javascript">
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script type="text/javascript">
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('no-js')
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add('js');
+        </script>
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script type="text/javascript">
+            var html = document.querySelector('html');
+            var sidebar = 'hidden';
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            }
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="index.html">Generative AI and Programming</a></li><li class="chapter-item expanded "><a href="syllabus.html" class="active"><strong aria-hidden="true">1.</strong> Syllabus</a></li><li class="chapter-item expanded affix "><li class="part-title">Lectures</li><li class="chapter-item expanded "><a href="lectures/00-intro.html"><strong aria-hidden="true">2.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="lectures/01-semantic-text-processing.html"><strong aria-hidden="true">3.</strong> Semantic Text Processing</a></li><li class="chapter-item expanded "><a href="lectures/02-document-scanner.html"><strong aria-hidden="true">4.</strong> Live-Clauding a Document Scanner</a></li><li class="chapter-item expanded "><a href="lectures/03-agents.html"><strong aria-hidden="true">5.</strong> Agents</a></li><li class="chapter-item expanded "><a href="lectures/04-correctness.html"><strong aria-hidden="true">6.</strong> Getting Confidence in (Agentic) Code</a></li><li class="chapter-item expanded "><a href="lectures/05-grounding.html"><strong aria-hidden="true">7.</strong> Getting Confidence in LLM Answers</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky bordered">
+                    <div class="left-buttons">
+                        <button id="sidebar-toggle" class="icon-button" type="button" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light (default)</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">UCSD GenAI and Programming WI27</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script type="text/javascript">
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <blockquote>
+<p><strong>This page is under construction and syllabus details may change until the
+first lecture on Jan 5.</strong></p>
+</blockquote>
+<p><img src="./img/doodle.jpg" alt="doodle" /></p>
+<h1 id="ucsd-cse190291p-wi27-syllabus-and-logistics"><a class="header" href="#ucsd-cse190291p-wi27-syllabus-and-logistics">UCSD CSE190/291P WI27 Syllabus and Logistics</a></h1>
+<ul>
+<li><a href="https://cseweb.ucsd.edu/%7Enpolikarpova/">Nadia Polikarpova</a> (Instructor, CSE291P)</li>
+<li><a href="https://jpolitz.github.io">Joe Gibbs Politz</a> (Instructor, CSE190)</li>
+<li><a href="https://eanayag.com">Emmanuel Anaya González</a> (TA)</li>
+<li><a href="https://saketh.kasibat.la">Saketh Kasibatla</a> (TA)</li>
+</ul>
+<p>Generative AI and Programming introduces you to the broad field of programming
+with generative AI tools. Prompting AI agents to write code for you only
+scratches the surface! We are even more motivated by identifying <em>new kinds of
+applications</em> that would be difficult or impossible to write without generative
+AI as a fundamental component. We want to bring our software engineering
+sensibilities to bear on building useful applications atop existing AI tools.</p>
+<h2 id="basics"><a class="header" href="#basics"><a name="basics"></a> Basics</a></h2>
+<ul>
+<li>Lecture:
+<ul>
+<li>Tue/Thu 2:00-3:20pm, Center Hall 214</li>
+<li>both 190 and 291P students attend the same lectures!</li>
+</ul>
+</li>
+<li>Professor and staff office hours: TBA</li>
+<li>Q&amp;A forum: TBA</li>
+<li>Course GitHub Org: TBA</li>
+</ul>
+<h2 id="calendar--schedule"><a class="header" href="#calendar--schedule">Calendar &amp; Schedule</a></h2>
+<p>The course calendar and detailed schedule are TBA.</p>
+<h2 id="course-components"><a class="header" href="#course-components">Course Components</a></h2>
+<p>There are three main parts of the course that have a grade: <strong>Assignments</strong>,
+<strong>Peer Review and Feedback</strong>, and <strong>Lecture Participation</strong>.</p>
+<h3 id="assignments-and-reviews"><a class="header" href="#assignments-and-reviews">Assignments and Reviews</a></h3>
+<p>The course has several <strong>assignments</strong> that involve programming and writing.</p>
+<p>Each assignment will have three deadlines – an <em>initial deadline</em>, a deadline
+for <em>reviews</em>, and a <em>post-review deadline</em>. Specific assignments will have
+different rules for working individually or in groups.</p>
+<p>At the initial deadline, your goal is to produce a working implementation of
+the project description that you can demo, and others can try and give feedback
+on.</p>
+<p>Your work will then be shared, presented, or demoed (depending on the specific
+week), other groups will give feedback to you, and you will give feedback to
+other groups. This may include:</p>
+<ul>
+<li>Code feedback</li>
+<li>Bug reports</li>
+<li>Feature requests</li>
+</ul>
+<p>Specific assignments will have precise rubrics for what to provide in reviews.
+The course staff may also provide feedback in this form.</p>
+<p>Then, for the post-review deadline, you should respond to the feedback. Again,
+we will develop specific requirements for each one of the assignments, but
+required responses may include fixing some or all of the repored bugs, adding
+one or more of the requested features, and describing or updating code that
+people were confused about.</p>
+<p>The course staff will combine the initial submission score and your response to
+the feedback into an overall 0-4 score for the assignment.</p>
+<h3 id="reviews-you-write"><a class="header" href="#reviews-you-write">Reviews you Write</a></h3>
+<p>As described above, you will conduct <em>reviews</em> of other groups' work on a
+regular basis. These also form a part of your grade, and are expected to be
+thoughtful, thorough, and high-quality. We want them to represent your genuine
+human feedback on the programs you work with. Specific assignments will have
+specific instructions on review prompts, reflections, and feedback to give.</p>
+<p>In general, reviewing will start in-person on “review days” (even week
+Thursdays), and will be finished and submitted asynchronously by Friday
+evening. For reviews you write, we ask that you <em>not use generative AI to
+generate your reviews</em>. To motivate this, we will deduct substantial credit,
+including giving 0s, if we find obvious factual errors in reviews (AI
+hallucinated or otherwise).</p>
+<p>Reviewees (the students whose work is reviewed) will give a score for the
+usefulness and thoughtfulness of the feedback. The course staff will take this
+feedback-on-feedback into account when assigning a 0-4 reviewing score on each
+reviewing pass.</p>
+<h4 id="missed-and-late-work"><a class="header" href="#missed-and-late-work">Missed and Late Work</a></h4>
+<p>Review day requires that you have a submission to present and that you attend in
+person. Review day attendance is expected — you get live back-and-forth with
+reviewers, and your reviewers get to interact with your system directly. We
+acknowledge that genuine conflicts may occur. If you miss a review day or are
+not prepared for it, the following policy applies:</p>
+<ol>
+<li>We will post a <strong>makeup sign-up thread</strong> so other students in the same
+situation can find you.</li>
+<li><strong>Form a group of 3 teams (pairs if 3 teams are not available)</strong> and conduct a
+recorded video call following the same review script used in class. You must
+have your video <em>on</em> for the call. All teams must have a submission to
+present by the time of the recorded session.</li>
+<li><strong>If no partner is available:</strong> sign up for a TA makeup slot (we'll hold
+limited slots Friday–Monday).</li>
+<li><strong>Submit the recording</strong> along with your review Issues by Monday 11:59pm.</li>
+</ol>
+<p>If you don't complete a makeup session by then, you receive a 0 for the review
+score and your assignment grade is capped at 2/4.</p>
+<p>If one member of a team misses review day, the attending partner presents the
+project — your team still receives reviews as normal. The absent partner must
+still complete the makeup process for their reviewing obligation, and this
+counts as a makeup.</p>
+<p>The first makeup carries no grade penalty. Starting with the second, your
+assignment grade is capped at 3/4 even if the makeup is completed on time —
+attending review day is an important part of the course, and a pattern of
+absences affects your reviewers and reviewees, not just you.</p>
+<h3 id="lecture-participation"><a class="header" href="#lecture-participation">Lecture Participation</a></h3>
+<p>In each lecture, we'll have a paper handout for <em>review questions</em>. These will
+be collected at some point during the lecture session. You get credit for
+answering questions on the handout with any reasonable answer; full correctness
+is not required. They are not quizzes; you can talk with people around you to
+complete them.</p>
+<h4 id="check-in-interviews"><a class="header" href="#check-in-interviews">Check-in Interviews</a></h4>
+<p>The course staff may assign a student a grade of <em>pending</em> instead of 0-4 on
+any assignment. If we do, that means we want to have a check-in interview with
+you about the work. In a check-in interview, we'll ask you to walk through your
+code and explain your design decisions, how things were generated, what your
+contributions were, and so on.</p>
+<h3 id="grading"><a class="header" href="#grading">Grading</a></h3>
+<p>The two components of the course has a minimum achievement level to get an A,
+B, or C in the course. You must reach that achievement level in <em>all</em> of the
+categories to get an A, B, or C.</p>
+<ul>
+<li><strong>A</strong> achievement:
+<ul>
+<li>≥85% of assignment points (e.g. likely 4 assignments at 4 points each, so
+14/16 points)</li>
+<li>≥85% of review and feedback points (e.g. likely 4 assignments at 4 points
+each, so 14/16 points)</li>
+</ul>
+</li>
+<li><strong>B</strong> achievement:
+<ul>
+<li>≥75% of assignment points</li>
+<li>≥75% of review and feedback points</li>
+</ul>
+</li>
+<li><strong>C</strong> achievement:
+<ul>
+<li>≥60% of assignment points</li>
+<li>≥60% of review and feedback points</li>
+</ul>
+</li>
+</ul>
+<p>Below C achievement (in any category) is an F/No Pass.</p>
+<p>Lecture participation will be used to assign +/- modifiers to grades. If
+lecture participation is notably low (less than 1/2 of available classes), it
+drops the grade by one letter grade. The 1/2 of available classes threshold
+will probably be 8 (20 lectures - 4 review days = 16 lectures with
+participation credit), but may change slightly because the second half of the
+class is less firmly scheduled.</p>
+<p>Requests to change this grading policy (for a specific student or class-wide)
+will be denied with a link to this syllabus section. Consider this: we may, as
+instructors, decide for academic reasons that the most accurate way of
+assigning letter grades in the class needs to change (and we tend to only make
+changes that improve letter grades relative to this starting policy). However,
+it would be inappropriate for us to do so in response to student requests: that
+could create an appearance that we give students the grades they ask for rather
+than the grades they earned.</p>
+<h2 id="other-policies"><a class="header" href="#other-policies">Other Policies</a></h2>
+<h3 id="generative-ai-use"><a class="header" href="#generative-ai-use">Generative AI Use</a></h3>
+<p>You are highly encouraged to use agentic coding or other generative tools for
+the <em>programming</em> parts of this course. We ourselves find them super useful for
+navigating the APIs of the various backend systems we used for the assignments.
+Use tools that credit the AI systems you use in commit messages (Claude Code
+does a good job of this by default, for example). Individual assignments have
+instructions for sharing how you used AI for learning and accountability
+purposes.</p>
+<p>Prose is more complex. It's fine to use generative AI “off to the side” to
+help brainstorm and draft, or to use as a proofreading tool, or for rote text
+in documentation. You should <em>not</em> use generative AI to create messages you
+send as part of reviews, as part of Piazza posts, in reflections like your
+DESIGN documents, and other human-to-human communication.  These kinds of
+documents are meant for communication between humans. It is disengenuous to
+replace a participant with a computer, and it erodes confidence in human
+communication when our individual voices are flattened out into one provided by
+a major AI company. Alex Hillman has a great short piece on this; I think the
+key line is <a href="https://jfdi.bot/blog/ai-generated-content-broke-the-social-contract">“don’t ask the recipients of your work to try harder than you
+did.”</a></p>
+<p>In all cases, you are responsible for the content you submit and send.
+Generative AI cannot be held responsible for a mistake in something that is
+published: the human author and publisher (you) is always and solely
+accountable.</p>
+<p>We will not use generative AI to write substantial communications with you,
+either. We do use Claude Code to help brainstorm and proofread this website,
+and to suggest formatting and structure, and we'll likely use it to do things
+like generate seating charts and other rote and mechanical parts of
+communication, but we confidently claim authorship of the content of these
+pages and our messages to you. Any mistakes are our responsibility (not
+Claude's) and we'd like to think that any well-written insights and
+well-communicated passages are ours, as well :-)</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+                            <a rel="next" href="lectures/00-intro.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+                    <a rel="next" href="lectures/00-intro.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <script type="text/javascript">
+            window.playground_copyable = true;
+        </script>
+        <script src="elasticlunr.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="mark.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="searcher.js" type="text/javascript" charset="utf-8"></script>
+        <script src="clipboard.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="highlight.js" type="text/javascript" charset="utf-8"></script>
+        <script src="book.js" type="text/javascript" charset="utf-8"></script>
+
+        <!-- Custom JS scripts -->
+        <script type="text/javascript" src="src/js/asciinema-init.js"></script>
+        <script type="text/javascript" src="src/img/heap-diagram.js"></script>
+        <script type="text/javascript" src="src/js/sidebar-anchors.js"></script>
+        <script type="text/javascript" src="src/js/chat-highlight.js"></script>
+    </body>
+</html>
