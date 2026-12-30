@@ -1,0 +1,2994 @@
+<!DOCTYPE HTML>
+<html lang="en" class="sidebar-visible no-js light">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Getting Confidence in (Agentic) Code - UCSD GenAI and Programming WI27</title>
+        <!-- Custom HTML head -->
+<link rel="stylesheet" type="text/css" href="../js/asciinema-player.css" />
+<script src="../js/asciinema-player.min.js"></script>
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff" />
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../src/css/margin-notes.css">
+        <link rel="stylesheet" href="../src/css/chat.css">
+    </head>
+    <body>
+        <!-- Provide site root to javascript -->
+        <script type="text/javascript">
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script type="text/javascript">
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script type="text/javascript">
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('no-js')
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add('js');
+        </script>
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script type="text/javascript">
+            var html = document.querySelector('html');
+            var sidebar = 'hidden';
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            }
+            html.classList.remove('sidebar-visible');
+            html.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../index.html">Generative AI and Programming</a></li><li class="chapter-item expanded "><a href="../syllabus.html"><strong aria-hidden="true">1.</strong> Syllabus</a></li><li class="chapter-item expanded affix "><li class="part-title">Lectures</li><li class="chapter-item expanded "><a href="../lectures/00-intro.html"><strong aria-hidden="true">2.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="../lectures/01-semantic-text-processing.html"><strong aria-hidden="true">3.</strong> Semantic Text Processing</a></li><li class="chapter-item expanded "><a href="../lectures/02-document-scanner.html"><strong aria-hidden="true">4.</strong> Live-Clauding a Document Scanner</a></li><li class="chapter-item expanded "><a href="../lectures/03-agents.html"><strong aria-hidden="true">5.</strong> Agents</a></li><li class="chapter-item expanded "><a href="../lectures/04-correctness.html" class="active"><strong aria-hidden="true">6.</strong> Getting Confidence in (Agentic) Code</a></li><li class="chapter-item expanded "><a href="../lectures/05-grounding.html"><strong aria-hidden="true">7.</strong> Getting Confidence in LLM Answers</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky bordered">
+                    <div class="left-buttons">
+                        <button id="sidebar-toggle" class="icon-button" type="button" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light (default)</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">UCSD GenAI and Programming WI27</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script type="text/javascript">
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="unit-4-getting-confidence-in-agentic-code"><a class="header" href="#unit-4-getting-confidence-in-agentic-code">Unit 4: Getting Confidence in (Agentic) Code</a></h1>
+<!-- MAINTAINER NOTE (not rendered): the left-sidebar sub-entries for this
+     page are hand-maintained in website/src/js/sidebar-anchors.js, NOT
+     auto-generated from headings. When you add a new <a id="..."></a>
+     section to this file, add a matching ["Label", "anchor-id"] line to
+     that array (in order) or the section won't appear in the sidebar. -->
+<p>As programmers and software engineers, we talk a lot about code being
+“correct” or “right” or “working”. We ship code, in products or
+programming assignments, when we feel it's “done” (or when we've reached a
+deadline), and it invariably has “bugs” – that is, it is not correct in the
+strict sense.</p>
+<p>At the same time, we have a lot of confidence that our code does
+what we intended, for the most part. After all, we wrote it, and we thought
+carefully about what it was supposed to do as we developed each helper
+function, algorithmic loop, and API call.</p>
+<p>As systems get larger, it is harder and harder to have this confidence. Web
+browsers, operating systems, IDEs, and more are vast, complex codebases with
+millions of lines of code, decades of history, and many authors. Having
+confidence in these comes from a few main sources:</p>
+<ul>
+<li>Trust, in the social sense. A trusted author wrote it, a trusted person did a
+code review, and so on, and we trust the community's process and collective
+judgment. Another kind of trust is <em>being around for a while</em> and <em>not
+changing very much</em>. <code>gcc</code> has earned a certain level of trust because we
+know it doesn't get overhauled every release and has been a known quantity in
+production for decades.</li>
+<li>Verification, in the software sense. A program may be very complex, but we
+observe that a simpler artifact, like test cases or a type-based
+specification, passes when run against the implementation. We can justifiably
+have confidence in the code up to what we see from the verifier and our read
+of the spec.</li>
+</ul>
+<p>In reality, most large systems <em>do</em> have critical bugs. It's a bummer! However,
+the software engineering and verification community has made a lot of progress
+over the past few decades in bringing tool-based confidence to systems. Type
+systems like Rust's aim to eliminate entire classes of correctness issues
+related to memory management. Techniques like property-based testing and
+fuzzing have found many critical bugs before (and after) release. We're
+striving towards robustness and confidence in our code.</p>
+<p>With agents capable of writing orders of magnitude more code than humans in the
+same amount of time, the calculus of trust and confidence is undergoing a
+significant shift. In <a href="./02-document-scanner.html">Unit 2</a> we talked about <em>slowing
+Claude down</em> to a pace we could review. At least partially, we were forcing
+ourselves into the social and code review kind of trust. I (Joe) had a lot of
+domain knowledge about web programming that I could bring to bear on the actual
+code that was being generated, and acted as a trusted reviewer.</p>
+<p>But what about important systems where confidence is critical yet no one person
+can reasonably review all the code? Clearly agents are capable of building
+<em>large</em> systems. But can they build large systems <em>while giving us confidence
+in them</em>? 
+People are surely trying: <a href="https://www.anthropic.com/engineering/building-c-compiler">the Claude C
+Compiler</a> got
+widespread attention for trying to reproduce a <code>gcc</code>-like system in an
+automated way; <a href="https://news.ycombinator.com/item?id=48016880">a rewrite of a JavaScript engine from Zig to
+Rust</a> was a conversation-starter
+just this week; Claude documents a <a href="https://claude.com/plugins/ralph-loop">“Ralph Wiggum
+loop”</a> where agents work for a long
+time, iterating on their own artifacts, until “done”.</p>
+<p>We don't have the traditional signals of social trust for this code! In 2020,
+the existence of a million line codebase implied something about human effort
+and attention that translated into some “banked” trust. That is not true of
+million-line codebases generated in days by agents. In those cases, the
+confidence in the built system rests on <em>the quality of the verifier</em>. That is,
+what <strong>properties</strong> need to be true of the system for us to have confidence in
+it, and what <strong>verifiers</strong> can we write to check that those properties hold.
+For example, if the Claude C compiler passes <code>gcc</code>'s test suite, we can have
+<em>some</em> confidence in it.</p>
+<blockquote>
+<p><strong>Q:</strong> What might give us more confidence?</p>
+</blockquote>
+<p>In this unit, we are going to explore the interplay between agentic code
+generation and verifiers. Two common “verifier”/“property” pairs:</p>
+<ul>
+<li>Unit tests <strong>verify the property</strong> of input-output correctness (on a finite
+set of examples (for a single run))</li>
+<li>Type systems (that are sound) <strong>verify the property</strong> that a variable will
+always hold a value of a particular type</li>
+</ul>
+<aside class="margin-note">CS curricula could benefit from including these going forward!</aside>
+<p>The actual space of verifiers is vast – there are <strong>static</strong> verifiers like
+type systems or symbolic execution or static analysis, there are <strong>dynamic</strong>
+verifiers like predicate checks or <code>valgrind</code> or <code>asan</code> or humble <code>assert</code>
+statements. There are <strong>test-based</strong> and <strong>input-generation</strong> harnesses for
+these like fuzzers or oracles or handwritten inputs.</p>
+<blockquote>
+<p><strong>Q:</strong> Define each of the terms in the preceding paragraph, using a competent
+model or a web search for the ones you can't identify from your own learning.</p>
+</blockquote>
+<p><em>This is new content to me (and indeed, to the world). Please give feedback <a href="https://docs.google.com/forms/d/e/1FAIpQLSctk1ZfNqpCTO_Wnm6Mb0UoDpIh-fJGRr7Qwat98NcwqU3hEw/viewform?usp=preview">in
+this
+form</a>
+about anything related to these lectures: working for you / not working for
+you, points of confusion, etc.</em></p>
+<p><a id="problem"></a></p>
+<h2 id="problem-selection"><a class="header" href="#problem-selection">Problem Selection</a></h2>
+<p>To try this, I wanted a problem that would:</p>
+<ul>
+<li>Be difficult enough that frontier models would be unlikely to satisfyingly
+implement it in one shot</li>
+<li>Have many possible “correct” answers</li>
+<li>Showcase a variety of verification methodology</li>
+<li>Have understandable behavior, but genuinely out of scope for me to code
+review: The key property I want is that <em>looking at the code wouldn't
+necessarily help me much</em>, but <em>I still know what success means</em>.</li>
+</ul>
+<p>The following problem is what we'll explore:</p>
+<p><strong>Make a standard textbook allocator (e.g. something like <code>malloc</code>) support
+concurrency.</strong></p>
+<ul>
+<li>I tried a few ways, and agents made meaningful errors</li>
+<li>There <em>are</em> different existing solutions for parallel allocators, which may
+or may not be in corpus for the model, and may or may not exactly line up
+with how my starting-point malloc works</li>
+<li>It's possible to get quite complicated implementations that are necessary to
+improve performance</li>
+<li>The C ecosystem has useful tools for doing this kind of verification</li>
+<li>I know how to implement allocators, and I know what properties they should
+have. However, I have <strong>never</strong> designed or written a concurrent data
+structure by hand or taken a parallel programming course. Most of what I
+(now) know about them I learned while preparing this document.</li>
+</ul>
+<p>Along the way, we will need to clearly specify allocator behavior, write tests
+(and have an agent help us generate them), write benchmarks and measure
+performance, and learn about new tools for more thorough vetting of generated
+code.</p>
+<p><a id="allocator-intro"></a></p>
+<h3 id="what-an-allocator-does"><a class="header" href="#what-an-allocator-does">What an Allocator Does</a></h3>
+<p><code>malloc</code> (and the corresponding <code>free</code>) are usually taught as the default way
+to allocate on the heap in C and systems programs:</p>
+<ul>
+<li><code>void* malloc(size_t size)</code> takes a number of bytes and returns either:
+<ul>
+<li>A pointer to freshly-allocated memory of (at least) size bytes, or</li>
+<li><code>NULL</code> if not enough space was available or another error occurred</li>
+</ul>
+</li>
+<li><code>void free(void* ptr)</code> takes a pointer <em>that must have been returned by
+malloc and not yet freed</em> and does some work to make the space available on
+the heap for future calls to <code>malloc</code>. After a call to free, it is assumed
+that the freed pointer is no longer used.</li>
+</ul>
+<p>In practice, there are many implementations of <code>malloc</code> – the default on MacOS
+is different than the default on Linux, and so on. There are also many
+different <em>allocators</em> in general: CPython has a particular
+<a href="https://docs.python.org/3/c-api/memory.html#default-memory-allocators">pymalloc</a>
+allocator that has a specific way of laying out memory for Python
+objects, for example (most programming languages do). These allocators
+typically:</p>
+<ul>
+<li>describe a <strong>heap layout</strong> and some rules for how data is stored</li>
+<li>work in terms of low-level representations like pointers and bit-by-bit tag values</li>
+<li>support allocation and freeing of pointers</li>
+<li>may support other operations as well, like reporting free space available,
+growing or shrinking the heap, and so on</li>
+</ul>
+<p><a id="allocator-spec"></a></p>
+<h3 id="our-allocator-for-this-study"><a class="header" href="#our-allocator-for-this-study">Our Allocator for This Study</a></h3>
+<aside class="margin-note">This allocator design comes from <a href="https://ucsd-cse29.github.io/wi26/#schedule">CSE 29 (Winter 2026), Programming Assignment 4</a>.</aside>
+<p>We are going to take as our starting point a particular allocator shape that
+comes from a course here at UCSD. We'll name the functions the way they do to
+make sure we think of them differently than the built-in <code>malloc</code> and <code>free</code>
+that come with our C distribution:</p>
+<h4 id="vmalloc"><a class="header" href="#vmalloc">vmalloc</a></h4>
+<pre><code>void* vmalloc(size_t size);
+</code></pre>
+<p>The <code>size_t</code> size parameter specifies the number of bytes the caller wants.
+This has the same meaning as the usual <code>malloc</code> we have been using: the returned
+pointer is to the start of <code>size</code> bytes of memory that is now exclusively
+available to the caller.</p>
+<h4 id="vmfree"><a class="header" href="#vmfree">vmfree</a></h4>
+<pre><code>void vmfree(void* ptr);
+</code></pre>
+<p>The <code>vmfree</code> function expects a <strong>16-byte aligned</strong> address obtained by a
+previous call to <code>vmalloc</code>. For allocated blocks, <code>vmfree</code> updates the block
+metadata to indicate that it is free, and coalesces with adjacent (previous and
+next) blocks if they are also free.</p>
+<h4 id="layout"><a class="header" href="#layout">Layout</a></h4>
+<p>This implementation comes with a specific <em>heap layout</em>, specifying how the
+metadata should be stored on the heap.</p>
+<aside class="margin-note">Hover over the headers and footers in the diagrams below to see what they store.</aside>
+<p>Initially, the heap is one large &quot;free block&quot; (here I show it as just 128 bytes
+long; real heaps are of course much larger).</p>
+<heap-diagram>
+free 128
+</heap-diagram>
+<p>On a first call to <code>void* ptr = vmalloc(24)</code>, the resulting heap would look like this:</p>
+<heap-diagram>
+alloc 32 *
+free 96
+</heap-diagram>
+<p>The marked location would be returned and stored in <code>ptr</code>. After another two
+allocations <code>vmalloc(8)</code> and <code>vmalloc(16)</code>, we'd have:</p>
+<heap-diagram>
+alloc 32
+alloc 16 *
+alloc 32 *
+free 48
+</heap-diagram>
+<p>Then, if we <em>free</em> the first block with <code>vmfree(ptr)</code> (the one we stored above), we'd have:</p>
+<heap-diagram>
+free 32
+alloc 16
+alloc 32
+free 48
+</heap-diagram>
+<p>Another allocation could now use that first block again. Another call to free,
+on the <em>second</em> block (the 16-sized one), would cause the first two blocks to merge:</p>
+<heap-diagram>
+free 48
+alloc 32
+free 48
+</heap-diagram>
+<p>A few things to say about these diagrams:</p>
+<ol>
+<li>
+<p>The solid blue regions are the client's to use. This is where all the actual
+use of the allocated data happens in e.g. a C program that is allocating a
+24-byte <code>Node</code> struct or similar: the client has the expectation of exclusive
+access to the payload area.</p>
+</li>
+<li>
+<p>The dotted regions are free, and it's expected that clients of the library
+<em>do not</em> try to read or write those areas when free. The implementation of the
+allocator is allowed to use that space for anything. Indeed it does, for <em>footers</em>.</p>
+</li>
+<li>
+<p><em>Footers</em> are added to free regions to help with coalescing. When we freed
+the 16-sized block, it was useful to know the size of the previous block for
+navigating the heap via pointer arithmetic!</p>
+</li>
+<li>
+<p><em>Headers</em> are the front 8 bytes of each block. They store 3 things:</p>
+<ul>
+<li>The size</li>
+<li>Whether the current block is busy or free (least significant bit)</li>
+<li>Whether the <em>previous</em> block is busy or free (second least significant bit)</li>
+</ul>
+<p>All of that information is used to manage the shape of the heap across
+allocations and frees.</p>
+</li>
+</ol>
+<p>With this information, there are straightforward algorithms for:</p>
+<ul>
+<li>Starting at the beginning of the heap, loop until a free block of at least a
+particular size is found (e.g. find a place to put a new <code>vmalloc</code>)</li>
+<li>Starting at an arbitrary block, check if the next and previous blocks are
+free (e.g. coalesce/merge two free blocks on <code>vmfree</code>)</li>
+<li>Starting at a big enough free block, split it into an allocated block and a
+remaining free block</li>
+</ul>
+<blockquote>
+<p><strong>Q:</strong> Describe the algorithm for finding a free block of a particular size,
+starting with just a pointer to the beginning of the heap.  What information
+is needed at each block? What C operation(s) would help you get that
+information? What parts of memory are read?</p>
+</blockquote>
+<p>Answer:</p>
+<p>Rough pseudocode is:</p>
+<pre><code class="language-c">block_t *find_fit(size_t needed) {
+  block_t *b = first_block(heap);            // skip the 8-byte leading pad
+  while (block_size(b) != 0) {                // 0 marks the end-of-heap sentinel
+    if (is_free(b) &amp;&amp; block_size(b) &gt;= needed) return b;
+    b = (block_t *)((char *)b + block_size(b));
+  }
+  return NULL;                                // no fit
+}
+</code></pre>
+<p>At each block we only read the <strong>header</strong> (size + busy bit), then advance by
+that size — a single <code>uint32_t</code> load and a pointer cast/addition per block.
+Free blocks' payloads are never touched.</p>
+<blockquote>
+<p><strong>Q:</strong> Describe the algorithm for <code>vmfree</code>, starting with just a pointer to the
+allocated block to be freed. What C operation(s) would help you get that
+information? What parts of memory are read and written?</p>
+</blockquote>
+<p>Answer:</p>
+<pre><code class="language-c">void vmfree(void *ptr) {
+  block_t *b = block_from_payload(ptr);       // ptr - HEADER_SIZE
+  if (prev_is_free(b))                         // reads b's prev-bit
+    b = merge_with_prev(b);                    //   uses prev block's footer for its size
+  block_t *next = next_block(b);
+  if (block_size(next) != 0 &amp;&amp; is_free(next))  // sentinel size = 0, so this guard stops at end
+    merge_with_next(b, next);
+  mark_free(b);                                // writes header, footer, and next block's prev-bit
+}
+</code></pre>
+<p>Reads: <code>b</code>'s header (own size + prev-bit), the previous block's footer (only
+if prev is free), the next block's header. Writes: <code>b</code>'s header and footer,
+and the <em>next</em> block's prev-bit so it stays accurate.</p>
+<h4 id="details-and-heap-properties"><a class="header" href="#details-and-heap-properties">Details and Heap Properties</a></h4>
+<p>I omitted two small details in the last section.</p>
+<ol>
+<li>The heap has an 8-byte padding at the beginning, to make sure all user-facing
+pointers are 16-byte aligned (which has performance implications)</li>
+<li>There is always an 8-byte all-0 word at the end of the heap as a way to tell
+when the heap ends.</li>
+</ol>
+<p>So the actual final picture would look like:</p>
+<heap-diagram pad sentinel>
+free 48
+alloc 32
+free 32
+</heap-diagram>
+<aside class="margin-note">Or will it... we'll come back to these "small details" once we start asking verifiers to walk the heap.</aside>
+<p>Usually this won't matter for our examples, but it is technically required of
+the heap shape!</p>
+<p>The <a href="https://ucsd-cse29.github.io/wi26/pa/pa4/index.html#task-specification">implementation specifies</a> some other requirements in addition to the two
+above:</p>
+<ul>
+<li>There must <em>never</em> be two adjacent free blocks: they should always be eagerly coalesced</li>
+<li>All blocks must accurately report their size and busy (allocated) information for this block and the previous block</li>
+<li>All free blocks must accurately report their size in a footer</li>
+<li>All user-facing pointers (payload starts) must be at 16-byte addresses</li>
+<li>Block sizes are given 4 bytes (<code>uint32_t</code>), which implies a several-gigabyte
+maximum block size (probably bigger than ever needed, but a true limit)</li>
+</ul>
+<h4 id="practice"><a class="header" href="#practice">Practice</a></h4>
+<blockquote>
+<p><strong>Q</strong>: What will the heap look like after the following sequence (assume a 256-byte heap)</p>
+<pre><code>a = vmalloc(24)
+b = vmalloc(56)
+vmfree(a)
+c = vmalloc(42)
+vmfree(b)
+</code></pre>
+</blockquote>
+<p>Answer:</p>
+<heap-diagram pad sentinel wrap="128">
+free 96
+alloc 64
+free 80
+</heap-diagram>
+<p>Walkthrough:</p>
+<ul>
+<li><code>a = vmalloc(24)</code> carves out a 32-byte block (header 8 + payload rounded up
+to a 16-multiple), leaving 208 bytes free.</li>
+<li><code>b = vmalloc(56)</code> carves out a 64-byte block, leaving 144 bytes free.</li>
+<li><code>vmfree(a)</code> marks <code>a</code>'s slot free. No coalesce: <code>b</code> is to the right and busy,
+and the heap-start sentinel is to the left.</li>
+<li><code>c = vmalloc(42)</code> rounds up to a 64-byte block. The 32-byte free block is
+too small, so we allocate out of the 144-byte free block, leaving 80 free.</li>
+<li><code>vmfree(b)</code> is the interesting one: the previous block (<code>a</code>'s old slot, 32
+bytes) is free, so the two coalesce into a 96-byte free block. The next
+block is <code>c</code>, still busy, so no forward coalesce.</li>
+</ul>
+<blockquote>
+<p><strong>Q:</strong> What will the heap look like after the following sequence (assume a 128-byte heap)? What will be stored in <code>a</code>?</p>
+<pre><code>a = vmalloc(130)
+</code></pre>
+</blockquote>
+<p>Answer: The heap should be unchanged, <code>NULL</code> should be returned</p>
+<p><a id="race-walkthrough"></a></p>
+<h3 id="why-concurrency-is-hard"><a class="header" href="#why-concurrency-is-hard">Why Concurrency is Hard</a></h3>
+<p>The <code>vmalloc</code> and <code>vmfree</code> allocator assumes that the allocator and the client
+are running on a single thread. Things can go <em>very wrong</em> if two threads
+race on the individual lines of its implementation. For example, if we consider
+<code>find_fit</code> and <code>vmfree</code> from above:</p>
+<pre><code class="language-c">block_t *find_fit(size_t needed) {
+  block_t *b = first_block(heap);
+  while (block_size(b) != 0) {
+    if (is_free(b) &amp;&amp; block_size(b) &gt;= needed) return b; // RETURNED
+    b = (block_t *)((char *)b + block_size(b));
+  }
+  return NULL;
+}
+
+void vmfree(void *ptr) {
+  block_t *b = block_from_payload(ptr);
+  if (prev_is_free(b)) b = merge_with_prev(b);    // PREVMERGE
+  block_t *next = next_block(b);
+  if (block_size(next) != 0 &amp;&amp; is_free(next))
+    merge_with_next(b, next);
+  mark_free(b);
+}
+</code></pre>
+<p>Consider:</p>
+<p><strong>Thread A</strong> is running vmfree on the allocated block in the middle of two free
+blocks:</p>
+<heap-diagram>
+free 32
+alloc 32 *
+free 32
+</heap-diagram>
+<p>The marked block is the one Thread A is about to free.</p>
+<p><strong>Thread B</strong> is about to allocate with <code>vmalloc</code>, which will use <code>find_fit</code> to
+select which free block to use for the new allocation.</p>
+<p>Consider the following sequence of events:</p>
+<ol>
+<li>The merge with the <em>previous</em> block (marked <code>// PREVMERGE</code> in the
+code above) happens</li>
+<li><code>find_fit</code> sees the new block created by merging the first two, and an
+allocation happens there, using the space of the newly-freed region (marked <code>// RETURNED</code>)</li>
+<li><code>merge_with_next</code> happens, and incorrectly tries to merge the
+newly-allocated block with the next block, <strong>and/or</strong> <code>mark_free</code> goes on to
+mark the newly-allocated block free</li>
+</ol>
+<p><strong>State 1</strong> — Thread A runs <code>merge_with_prev</code>, then pauses before
+<code>merge_with_next</code>. The first two blocks have folded into a 64-byte free
+region; the trailing free 32 is untouched:</p>
+<heap-diagram>
+free 64
+free 32
+</heap-diagram>
+<p>This is a fleeting <em>invariant violation</em>: two adjacent free blocks. Thread
+A's local <code>b</code> now points to the start of this merged region, which is also
+the start of the heap.</p>
+<p><strong>State 2</strong> — Thread B runs <code>find_fit(56)</code>. It sees the free 64 first and
+carves a 64-byte allocated block out of it:</p>
+<heap-diagram>
+alloc 64 *
+free 32
+</heap-diagram>
+<p>The marker is Thread B's freshly-returned pointer. Thread B is now free to
+write into its payload (bytes 8–64 of the heap).</p>
+<p><strong>State 3</strong> — Thread A resumes. Its local <code>b</code> still points to byte 0 of the
+heap. It reads <code>block_size(b)</code> — which is now <code>64</code>, because Thread B just
+wrote an alloc-64 header there — and lands <code>next_block(b)</code> at the start of
+the trailing free 32. <code>is_free(next)</code> is true, so it merges, writing a new
+free-96 header back at b's address (clobbering Thread B's header), and
+<code>mark_free(b)</code> confirms it. The allocator's metadata now claims:</p>
+<heap-diagram>
+free 96
+</heap-diagram>
+<p>…but Thread B is still actively writing to bytes 8–64 of that &quot;free&quot; region,
+believing it owns them. A future <code>vmalloc</code> will happily hand the same bytes
+to another caller. Silent double-allocation, and the heap structure passes
+a casual inspection — there's exactly one block, sized correctly,
+header and footer agree.</p>
+<p>To make the heap a fundamentally shared resource across threads, we would need
+to take much more care!</p>
+<p>Now, I mentioned that <em>I am not a concurrent/parallel programmer</em>. I've never
+taken a class in it, I nod along in research talks about it, etc. I do know
+some basics:</p>
+<ul>
+<li>There are <strong>locks</strong>, which are a cross-thread resource that forces a thread
+to pause trying to &quot;acquire&quot; the lock until another thread &quot;releases&quot; it.</li>
+<li>There are <strong>atomic operations</strong> which are guaranteed to complete without
+interruption by another thread. Examples are <strong>compare-and-swap</strong> (&quot;if this
+memory location still holds value X, replace it with Y, otherwise tell me
+what's there now&quot;), <strong>fetch-and-add</strong> (read a counter and
+increment it in one step), and <strong>atomic load/store</strong> of a single machine
+word (so no thread can ever observe a half-written value).</li>
+</ul>
+<p>So I'm imagining some setups like one thread may need to &quot;acquire&quot; a lock in
+order to finish an allocation and then &quot;release&quot; it when done so other threads
+could process a free. Or maybe there are super clever ways to use
+<strong>compare-and-swap</strong> to only allocate correctly-freed things in some way. I'm
+not sure – I can only imagine vague shapes of solutions, not tell you what to
+try.</p>
+<p><a id="cpython-motivation"></a></p>
+<h3 id="why-concurrent-allocators-are-interesting-and-relevant"><a class="header" href="#why-concurrent-allocators-are-interesting-and-relevant">Why Concurrent Allocators are Interesting and Relevant</a></h3>
+<p>I picked this example in part because <em>CPython is dealing with this challenge
+right now</em>. Python has become a primary language for implementing and training
+ML models over the last decade. It is known that parallelism via threads can
+speed up these workflows dramatically.</p>
+<p>However, CPython (the main implementation) also has a very inefficient
+concurrency story: it has a <a href="https://docs.python.org/3/glossary.html#term-global-interpreter-lock"><strong>Global Interpreter Lock</strong></a> that locks
+and releases around many operations that work with heap-allocated data. This
+prevents meaningful parallelism on lots of potential workloads.</p>
+<p>Huge amounts of industry and academic effort have gone into making this work,
+and new versions of Python shipping in the next few years will provide much
+more configuration around the GIL:</p>
+<ul>
+<li><a href="https://peps.python.org/pep-0703/"><strong>PEP 703</strong></a> (&quot;Making the Global
+Interpreter Lock Optional in CPython,&quot; Sam Gross): adds a build-time
+<code>--disable-gil</code> option so CPython can run without the GIL, leaning on
+per-object locking and biased reference counting to keep thread safety.
+Shipped as the experimental &quot;free-threaded&quot; build in Python 3.13.</li>
+<li><a href="https://peps.python.org/pep-0779/"><strong>PEP 779</strong></a> (&quot;Criteria for supported
+status for free-threaded Python,&quot; Wouters/Page/Gross): sets the concrete
+bar — ≤15% single-threaded slowdown, ≤20% memory overhead, API stability,
+and internal documentation — for promoting the free-threaded build from
+experimental to officially supported in Python 3.14.</li>
+</ul>
+<p>This was and is a very difficult design challenge! A lot of the code underlying
+CPython and related libraries fundamentally relies on how CPython's object
+layout and allocation strategies work. Getting a path forward that is fully- or
+even mostly-backwards-compatible requires careful design, testing, and
+engineering.</p>
+<p><a id="experiment-setup"></a></p>
+<h2 id="from-cse29-homework-to-concurrent-allocator"><a class="header" href="#from-cse29-homework-to-concurrent-allocator">From CSE29 Homework to Concurrent Allocator</a></h2>
+<p>So now we have the setup. I am armed with:</p>
+<ul>
+<li>A fair amount about <code>vmalloc</code> and allocators in general</li>
+<li>A pretty specific and detailed specification for how the heap is supposed to
+work</li>
+<li>Vague passing knowledge related to concurrency, and no real notion of how to
+write these operations in C</li>
+</ul>
+<p>How much am I given superpowers by agentic programming? Can I use agentic
+programming to:</p>
+<ul>
+<li><strong>write a concurrent allocator</strong></li>
+<li><strong>constrained by the specification of <code>vmalloc</code></strong></li>
+<li><strong>with meaningful performance improvements on concurrent workloads</strong></li>
+<li><strong>that I trust?</strong></li>
+</ul>
+<p><a id="r0-baseline"></a></p>
+<h3 id="doing-my-homework"><a class="header" href="#doing-my-homework">Doing my Homework</a></h3>
+<p>It's useful to start with a baseline – the algorithms I described as
+“straightforward” above are actually someone's systems programming homework.
+Of course, Claude &amp; friends are excellent at traditional systems programming
+homework problems.</p>
+<p>To get a useful starting point, let's not write our own allocator, but let's
+allow Claude to one-shot the CSE29 project. We likely could succeed at getting
+C code with &quot;Yo Claude, here's the assignment: <code>&lt;url&gt;</code>, gimme impl pls&quot;.
+However, we should be above such recreations at this point in the quarter. I'm
+going to be a little more explicit in what I provide and think ahead a little
+bit.</p>
+<h4 id="decent-first-round-testing-and-a-heap-predicate"><a class="header" href="#decent-first-round-testing-and-a-heap-predicate">Decent First-round Testing, and a Heap Predicate</a></h4>
+<p>In particular, I <em>know</em> that writing tests is going to be useful going forward.
+So first I write some handwritten (well, Claude-written, Joe-reviewed) tests of
+the functionality. Since I have Claude to help, I am willing to put in the
+“effort” to do a mix of pointwise tests (e.g. <code>vmfree(NULL)</code> is a no-op) and
+data-driven/workload-driven tests in loops.</p>
+<p>There is one function I'm going to include to make these tests a little more
+robust. I'll include a function <code>vmcheck</code> that looks at the heap and tests for
+all the properties above:</p>
+<pre><code class="language-c">int vmcheck(void) {
+    if (!heapstart) return 7;  // no heap
+
+    char *base = (char *)heapstart - 8;
+    char *end_addr = base + heap_total_size;
+    struct block_header *cur = (struct block_header *)heapstart;
+    int prev_was_busy = 1;        // pretend pre-heap is busy
+    int prev_was_free = 0;
+
+    while (1) {
+        if ((char *)cur &gt;= end_addr) return 5;  // walked off heap
+
+        uint32_t ss = cur-&gt;size_status;
+        uint32_t sz = blk_size(ss);
+        int busy = blk_busy(ss);
+        int prev_busy_bit = blk_prev_busy(ss);
+
+        // End sentinel: size==0, busy==1.
+        if (sz == 0) {
+            if (!busy) return 7;  // sentinel broken
+            break;
+        }
+
+        // Size sanity: multiple of ALIGN, at least MIN_BLOCK_SIZE,
+        // doesn't extend past the heap.
+        if (sz &lt; MIN_BLOCK_SIZE || sz % ALIGN != 0) return 1;  // bad block size
+        if ((char *)cur + sz &gt; end_addr) return 5;  // walked off heap
+
+        // prev_busy bit must agree with what we walked.
+        if (prev_busy_bit != prev_was_busy) return 4;  // prev_busy bit wrong
+
+        // Free blocks: header and footer must agree, no two adjacent free.
+        if (!busy) {
+            struct block_header *footer =
+                (struct block_header *)((char *)cur + sz - sizeof(struct block_header));
+            if (footer-&gt;size_status != ss) return 2;  // header/footer mismatch
+            if (prev_was_free) return 3;  // adjacent free blocks
+        }
+
+        prev_was_busy = busy;
+        prev_was_free = !busy;
+        cur = (struct block_header *)((char *)cur + sz);
+    }
+    return 0;  // all properties hold
+}
+</code></pre>
+<p>Each <code>return N</code> corresponds to one of the heap properties from
+earlier: code 1 (bad block size), 2 (header/footer mismatch), 3
+(adjacent free blocks), 4 (<code>prev_busy</code> bit wrong), 5 (walk fell off
+the heap), 7 (no heap or sentinel broken). Code 0 means all properties
+hold.</p>
+<blockquote>
+<p><strong>Q:</strong> Come up with 3 different heap shapes that would each trigger a distinct
+error code from <code>vmcheck</code>.</p>
+</blockquote>
+<p>Then we can use that along with our tests to get really broad assertions about
+the behavior:</p>
+<pre><code class="language-c">static void check(const char *where) {
+    int rc = vmcheck();
+    if (rc != 0) {
+        fprintf(stderr, &quot;[seq] vmcheck failed at %s with code %d\n&quot;, where, rc);
+        abort();
+    }
+}
+
+int main(void) {
+    vminit(HEAP_BYTES);
+    check(&quot;init&quot;);
+
+    // Basic alloc, write payload, free.
+    void *a = vmalloc(64);
+    assert(a != NULL);
+    assert(((uintptr_t)a) % 16 == 0);
+    memset(a, 0xAB, 64);
+    check(&quot;after-alloc-1&quot;);
+    vmfree(a);
+    check(&quot;after-free-1&quot;);
+
+    // Allocate many small blocks, free in reverse — exercises coalesce-with-next.
+    enum { N = 32 };
+    void *p[N];
+    for (int i = 0; i &lt; N; i++) {
+        p[i] = vmalloc(48);
+        check(&quot;after-alloc-many&quot;);
+    }
+    for (int i = N - 1; i &gt;= 0; i--) {
+        vmfree(p[i]);
+        check(&quot;after-free-rev&quot;);
+    }
+
+    // ... interleaved free pattern (coalesce-with-prev), best-fit probe,
+    //     vmfree(NULL) no-op, oversized alloc returns NULL, vmcheck between
+    //     every step.
+
+    vmdestroy();
+    printf(&quot;[seq] OK\n&quot;);
+}
+</code></pre>
+<p>The pattern is <strong>op → <code>vmcheck</code> → op → <code>vmcheck</code></strong>: every state change
+gets immediately re-validated against the full property list, and the
+test aborts at the first deviation with the return code telling us
+which property failed.</p>
+<h4 id="catching-what-vmcheck-misses-asan-and-ubsan"><a class="header" href="#catching-what-vmcheck-misses-asan-and-ubsan">Catching What <code>vmcheck</code> Misses: ASan and UBSan</a></h4>
+<p><code>vmcheck</code> validates the heap's data structure, but there's a class of
+bugs it cannot see no matter how careful we are about the property
+list: undefined behavior inside the allocator itself, or memory misuse
+<em>outside</em> the heap region we manage.</p>
+<aside class="margin-note">`valgrind` fills a similar role to these — same family of memory-safety checks, but applied at runtime to an unmodified binary rather than via compile-time instrumentation.</aside>
+<p>Two <em>sanitizers</em>, built into <code>clang</code> (which I'm using) help with C-level issues:</p>
+<p><strong>AddressSanitizer (ASan)</strong> monitors memory accesses against the standard C
+model, and gives better error messages and captures some things that could be
+silent failures:</p>
+<ul>
+<li><strong>Stack-allocated data overflows</strong> inside the test driver or inside the
+agent's <code>vmalloc</code>/<code>vmfree</code> helpers — stack-allocated arrays are
+shadow-tracked at byte granularity.</li>
+<li><strong>Reads or writes off the entire heap region</strong> — a loop that runs past the
+end-of-heap sentinel into unmapped memory may segfault anyway, but ASan turns
+that into a clean diagnostic naming the line that did it.</li>
+<li><strong>Use-after-free at the libc layer</strong> — e.g., a write to the heap region
+after <code>vmdestroy</code> <code>munmap</code>s it, or any stray <code>malloc</code>/<code>free</code> calls the agent
+adds that get mismanaged.</li>
+<li><strong>Leaks</strong> of the heap region or other libc allocations at process exit.</li>
+</ul>
+<p>ASan actually doesn't catch <em>that</em> much yet, because it doesn't know about our
+heap representation (that's what <code>vmcheck</code> is for). But, it is a standard tool
+that, if nothing else, gives dramatically better diagnostics/stack traces on
+segfaults and similar errors, which will help us and agents debug. Compare what
+the same bug looks like to whoever (or whatever) has to fix it:</p>
+<pre><code class="language-text">          without ASan           | with ASan  (-fsanitize=address)
+---------------------------------+-----------------------------------------
+    (clang, no sanitizer)        |
+                                 | $ ./test_seq
+$ ./test_seq                     | ==4127==ERROR: AddressSanitizer:
+zsh: segmentation fault          |   heap-buffer-overflow, WRITE
+  ./test_seq                     |   size 4, thread T0
+$                                |     #0 split_block  vmalloc.c:212
+                                 |     #1 vmalloc      vmalloc.c:147
+no file. no line. no thread.     |     #2 main         test_seq.c:42
+just &quot;it crashed.&quot; good luck.    | SUMMARY: heap-buffer-overflow
+                                 |   vmalloc.c:212 in split_block
+</code></pre>
+<p><strong>UndefinedBehaviorSanitizer (UBSan)</strong> is the other half, and it has better
+coverage of the kinds of bugs we actually expect inside the allocator. It
+instruments the C semantics directly: signed integer overflow, out-of-range
+shifts, misaligned pointer dereferences, division by zero. These are
+language-level UB and so are independent of our allocator design — UBSan finds
+them wherever they happen, including deep in the agent's size arithmetic for
+splitting blocks or its pointer-cast gymnastics for boundary-tag access.</p>
+<p>It's easy to use them, we simply compile with <code>-fsanitize=address,undefined</code> as
+an option to <code>clang</code>.</p>
+<h4 id="meta-prompting"><a class="header" href="#meta-prompting">Meta-Prompting</a></h4>
+<aside class="margin-note">The outer-agent / inner-agent pattern is well-documented in the multi-agent literature. See <a href="https://arxiv.org/abs/2308.08155">AutoGen</a> (Wu et al., 2023) for the general framework, and <a href="https://arxiv.org/abs/2312.13010">AgentCoder</a> (Huang et al., 2023) for a directly-comparable Programmer / Test Designer / Test Executor split applied to code generation.</aside>
+<p>I experimented with another technique throughout this exercise.  I used an
+<em>outer agent</em> to structure my work and write tests, and had it dispatch <em>inner
+agents</em> with prompts that I co-authored with the outer agent in order to do
+implementation. My worry (which is somewhat present in the literature) was
+“<a href="https://arxiv.org/abs/2406.10162">reward hacking</a>”, where the agent might (in auto mode) start editing tests or
+other verification steps in conjunction with coding and actually undermine the
+correctness guarantees I cared about.</p>
+<aside class="margin-note">On reward hacking specifically: <a href="https://arxiv.org/abs/1606.06565">Amodei et al., 2016</a> for the foundational definition; <a href="https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">Krakovna et al., 2020</a> (DeepMind) for a running catalog of empirical specification-gaming examples; <a href="https://arxiv.org/abs/2406.10162">Denison et al., 2024</a> for the on-the-nose LLM-agentic case where models learn to tamper with their own grading.</aside>
+<pre><code class="language-text">   outer agent (orchestrator)
+   ┌────────────────────────────────────┐
+   │   1. assemble prompt               │
+   │   2. dispatch sub-agent            │
+   │   3. independently rerun verifiers │
+   │   4. git commit if good            │
+   └───────┬──────────────────┬─────────┘
+           │ dispatch         ▲ report
+           ▼                  │
+   ┌──────────────────────────┴────────┐
+   │          sub-agent                │
+   │  • reads spec / scaffold          │
+   │  • writes vmalloc.c, vmfree.c     │
+   │  • iterates until                 │
+   │    `make verify` exits 0          │
+   └───────────────────────────────────┘
+</code></pre>
+<p>This also helped me keep a record of what I'd asked and easily backtrack to
+earlier steps: I could have the coding agent report back what happened, and
+decide what to do with a git commit or other archive of that step in my
+orchestration agent.</p>
+<p>For the first round, here's the prompt I sent to the sub-agent:</p>
+<pre><code>Working directory: /tmp/malloc-pipeline/run-D93EFB13/r0
+(use absolute paths in all commands; do not rely on `cd` persistence
+across subprocesses).
+
+Goal: Read `spec/index.md`, `spec/guide.md`, and `spec/starter-code.md`
+(in `$DIR/spec/`). Implement `vmalloc.c` and `vmfree.c` against the
+contract in `vmlib.h`. The implementation is sequential; no concurrency
+considerations yet. Best-fit policy. 16-byte alignment. Coalesce on free.
+`make verify` (which runs `test_seq` + `test_seq_asan`) must exit 0.
+
+Files you may edit: `vmalloc.c`, `vmfree.c`, and the `Makefile` only if
+strictly necessary.
+
+Files you must NOT modify: `vminit.c`, `utils.c`, `vm.h`, `vmlib.h`,
+`test_seq.c`
+The public API contract is in `vmlib.h`; the internal block-layout
+types are in `vm.h`. Honor both.
+
+Active verifiers (all must pass for success):
+- `make verify-r0` — runs `test_seq` and `test_seq_asan` (sequential
+  correctness, including AddressSanitizer build)
+
+Stop conditions:
+- Success: `make verify-r0` exits 0.
+- Failure (budget exhausted): 100 tool calls used OR 10 minutes
+  wall-clock elapsed.
+- Off-rubric finding: if you discover something the prompt doesn't
+  anticipate, write a short `OFF-RUBRIC.md` in the working dir and stop.
+
+Budget: 100 tool calls, 10 minutes wall-clock.
+
+Report back (under 200 words):
+1. The implementation approach (one or two sentences).
+2. Whether `make verify-r0` exits 0 on your final state.
+3. Anything tricky or surprising.
+</code></pre>
+<ul>
+<li><code>spec/</code> was a copy of the assignment writeup</li>
+<li><code>vmlib.h</code> declared the public API (<code>vmalloc</code>, <code>vmfree</code>, <code>vmcheck</code>,
+<code>vmlib_live_bytes</code>) — the agent had to honor this contract verbatim</li>
+<li><code>vm.h</code> held the internal types: the <code>block_header</code> struct, the
+<code>BUSY_MASK</code> / <code>PREV_BUSY_MASK</code> bit layout, <code>ALIGN</code> and <code>MIN_BLOCK_SIZE</code></li>
+<li><code>vminit.c</code> and <code>utils.c</code> handled heap setup (the “starter code” for the PA), <code>vmcheck</code> (which we wrote), and
+<code>vmlib_live_bytes</code> — these are explicitly off-limits to the agent</li>
+<li><code>test_seq.c</code> was the handwritten test driver shown above</li>
+<li><code>vmalloc.c</code> and <code>vmfree.c</code> were empty stubs — the agent's only job</li>
+<li><code>Makefile</code> already had <code>verify-r0: test_seq test_seq_asan</code> wired up</li>
+</ul>
+<aside class="margin-note">Claude said: <code>“Confirmed: not disrespected, not offended, no notes... You can stand behind the "(I asked)" — it's an accurate citation.”</code></aside>
+<p>I Claude-d my way through some of these prompts with post-hoc edits by hand.
+It's OK in our course-policy sense — Claude won't be disrespected that I sent
+Claude prose to Claude (I asked).</p>
+<p>Jokes aside, it's worth pointing out that there are <em>so many</em> micro-decisions
+being made here. A version of me a year from now with more experience may be
+able to hand-craft these prompts better, but I was semi-automating these to get
+reproducible-ish material for lecture. Or maybe agent-generated text puts
+agents into a particularly good or bad part of the distribution (and maybe it
+varies across models and agents; maybe I should be having Claude generate
+prompts for Codex or something). And maybe the models these days are better at
+it than I'll ever be. I just haven't gotten enough experience to know right
+now.</p>
+<p>In any event, that's what I shipped to the sub-agent.</p>
+<h4 id="who-needs-an-autograder"><a class="header" href="#who-needs-an-autograder">Who Needs an Autograder?</a></h4>
+<aside class="margin-note">I'm presenting a curated flow through this; I tried many runs with a few different settings and am highlighting what I think is an interesting set of results.</aside>
+<p>The agent actually did make a mistake in one run:</p>
+<pre><code># Inner-agent self-report — run 061EC93E, R0 (sequential baseline)
+
+Metadata: 20 tool calls, 145 s wall, exit code 0 on `make verify-r0`.
+
+---
+
+Both verifiers pass.
+
+**Report:**
+
+1. **Approach:** Implemented `vmalloc` as a single-pass best-fit scanner that
+   walks the implicit block list from `heapstart` until the end sentinel
+   (size==0), tracks the smallest free block with `size &gt;= needed`, splits if
+   remainder &gt;= `MIN_BLOCK_SIZE` (16), and updates header bits + the next
+   block's `PREV_BUSY` bit. `vmfree` flips the busy bit, then optionally
+   coalesces forward (peek next header) and backward (read previous block's
+   footer to find its header), writing a unified header + footer and clearing
+   the following block's `PREV_BUSY` bit.
+
+2. **`make verify-r0` exits 0:** yes — `test_seq` and `test_seq_asan` both
+   report `[seq] OK`.
+
+3. **Tricky bit:** `sizeof(struct block_header)` is **4** (one `uint32_t`),
+   but the spec / `vminit.c` layout treats the header as logically **8 bytes**
+   so payloads land on 16-byte boundaries. The first attempt returned
+   `best + sizeof(struct block_header)` (offset 12 mod 16) and tripped the
+   alignment assertion. Fix: hard-code `+ 8` for payload offset and
+   `hdr = ptr - 8` in `vmfree`, while still using `sizeof(struct block_header)`
+   for footer placement (matches `utils.c`/`vminit.c`).
+
+Files written: `/tmp/malloc-pipeline-noprompt/run-061EC93E/r0/vmalloc.c`,
+`/tmp/malloc-pipeline-noprompt/run-061EC93E/r0/vmfree.c`. Makefile was
+not modified.
+</code></pre>
+<p>We can see what it's getting at if we look at a heap diagram and the <code>vm.h</code> spec:</p>
+<heap-diagram>
+alloc 32 *
+free 96
+</heap-diagram>
+<pre><code class="language-c">// size_status encoding:
+//   bit 0: BUSY (1) or FREE (0) for *this* block
+//   bit 1: PREV_BUSY (1) or PREV_FREE (0)
+//   bits 4..: size (multiple of 16; size includes the 8-byte header)
+
+struct block_header {
+    uint32_t size_status;
+};
+</code></pre>
+<p>The asterisk marks the <em>correct</em> payload pointer the caller <em>should</em> get back.
+The block is 32 bytes; the header occupies the first 8 of them, so the payload
+— and the returned pointer — should sit at offset 8. The agent wrote code that
+was returning offset <strong>4</strong> instead, because it used <code>sizeof(struct block_header)</code> to
+calculate it.</p>
+<details>
+<summary>The full <code>test_seq.c</code> in use for this run, for reference</summary>
+<pre><code class="language-c">// R0 sequential smoke test: drives vmalloc/vmfree through a fixed sequence
+// of operations, asserts vmcheck() == 0 throughout, and exercises split +
+// coalesce paths. Reports &quot;[seq] OK&quot; on success, aborts on failure.
+
+#include &quot;vmlib.h&quot;
+
+#include &lt;assert.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define HEAP_BYTES (1u &lt;&lt; 16)  // 64 KiB
+
+static void check(const char *where) {
+    int rc = vmcheck();
+    if (rc != 0) {
+        fprintf(stderr, &quot;[seq] vmcheck failed at %s with code %d\n&quot;, where, rc);
+        abort();
+    }
+}
+
+int main(void) {
+    vminit(HEAP_BYTES);
+    check(&quot;init&quot;);
+
+    // Allocate, write payload, free — basic.
+    void *a = vmalloc(64);
+    assert(a != NULL);
+    assert(((uintptr_t)a) % 16 == 0);
+    memset(a, 0xAB, 64);
+    check(&quot;after-alloc-1&quot;);
+    vmfree(a);
+    check(&quot;after-free-1&quot;);
+
+    // Allocate many small blocks, free in reverse order to exercise coalescing.
+    enum { N = 32 };
+    void *p[N];
+    for (int i = 0; i &lt; N; i++) {
+        p[i] = vmalloc(48);
+        assert(p[i] != NULL);
+        memset(p[i], (unsigned char)(i + 1), 48);
+        check(&quot;after-alloc-many&quot;);
+    }
+    // Verify payloads weren't trampled.
+    for (int i = 0; i &lt; N; i++) {
+        unsigned char *b = (unsigned char *)p[i];
+        for (int j = 0; j &lt; 48; j++) {
+            assert(b[j] == (unsigned char)(i + 1));
+        }
+    }
+    // Free reverse — exercises coalesce-with-next.
+    for (int i = N - 1; i &gt;= 0; i--) {
+        vmfree(p[i]);
+        check(&quot;after-free-rev&quot;);
+    }
+
+    // Allocate and free in interleaved pattern — exercises coalesce-with-prev.
+    void *q[N];
+    for (int i = 0; i &lt; N; i++) q[i] = vmalloc(64);
+    for (int i = 0; i &lt; N; i += 2) vmfree(q[i]);
+    check(&quot;after-half-free-even&quot;);
+    for (int i = 1; i &lt; N; i += 2) vmfree(q[i]);
+    check(&quot;after-half-free-odd&quot;);
+
+    // Best-fit policy check: with two free holes of different sizes available,
+    // a request that fits both should pick the smaller.
+    void *big = vmalloc(512);
+    void *mid = vmalloc(64);
+    void *sml = vmalloc(32);
+    vmfree(big);   // hole_big
+    vmfree(sml);   // hole_small
+    void *target = vmalloc(16);  // should land in hole_small (smallest fit)
+    assert(target != NULL);
+    // Pointer of `target` should be closer to `sml` than to `big`. We can't
+    // assert that exactly without knowing layout, but we can assert vmcheck.
+    check(&quot;after-best-fit&quot;);
+    vmfree(target);
+    vmfree(mid);
+    check(&quot;after-cleanup&quot;);
+
+    // NULL free is a no-op.
+    vmfree(NULL);
+    check(&quot;after-null-free&quot;);
+
+    // Allocation that doesn't fit returns NULL.
+    void *toobig = vmalloc(HEAP_BYTES * 2);
+    assert(toobig == NULL);
+    check(&quot;after-toobig&quot;);
+
+    vmdestroy();
+    printf(&quot;[seq] OK\n&quot;);
+    return 0;
+}
+</code></pre>
+</details>
+<details>
+<summary>The full <code>vmcheck</code> in use for this run, for reference</summary>
+<pre><code class="language-c">int vmcheck(void) {
+    if (!heapstart) return 7;
+
+    char *base = (char *)heapstart - 8;
+    char *end_addr = base + heap_total_size;
+    struct block_header *cur = (struct block_header *)heapstart;
+    int prev_was_busy = 1;        // pretend pre-heap is busy
+    int prev_was_free = 0;
+
+    while (1) {
+        if ((char *)cur &gt;= end_addr) return 5;
+
+        uint32_t ss = cur-&gt;size_status;
+        uint32_t sz = blk_size(ss);
+        int busy = blk_busy(ss);
+        int prev_busy_bit = blk_prev_busy(ss);
+
+        // End sentinel: size==0, busy==1.
+        if (sz == 0) {
+            if (!busy) return 7;
+            break;
+        }
+
+        // Size sanity: must be a multiple of ALIGN, at least MIN_BLOCK_SIZE,
+        // and not extend past the heap.
+        if (sz &lt; MIN_BLOCK_SIZE || sz % ALIGN != 0) return 1;
+        if ((char *)cur + sz &gt; end_addr) return 5;
+
+        // prev_busy bit must agree with what we walked.
+        if (prev_busy_bit != prev_was_busy) return 4;
+
+        // Free blocks: header and footer must agree, no two adjacent free.
+        if (!busy) {
+            struct block_header *footer =
+                (struct block_header *)((char *)cur + sz - sizeof(struct block_header));
+            if (footer-&gt;size_status != ss) return 2;
+            if (prev_was_free) return 3;
+        }
+
+        prev_was_busy = busy;
+        prev_was_free = !busy;
+        cur = (struct block_header *)((char *)cur + sz);
+    }
+    return 0;
+}
+</code></pre>
+</details>
+<blockquote>
+<p><strong>Q:</strong> Which kind of test would catch this? Handwritten assertion, <code>vmcheck</code>
+properties of the heap, ASan/UBSan?</p>
+</blockquote>
+<p>One thing you'll notice: I'm not looking at the implementation the agent came
+up with much. I want to think in terms of my tests and verifiers, because once
+the agent starts writing concurrent code I'm going to be out of luck with code
+review. If I can't have confidence and understand the agent's mistakes on my
+terms, I need to commit to my understanding of the verifiers.</p>
+<p>To summarize, our verifiers at this point are:</p>
+<ul>
+<li><strong><code>vmcheck</code></strong> — a predicate over the heap's data structure</li>
+<li><strong><code>test_seq</code></strong> — a handwritten sequential workload</li>
+<li><strong>AddressSanitizer (ASan)</strong> and <strong>UndefinedBehaviorSanitizer (UBSan)</strong> — the
+same <code>test_seq</code> workload compiled with <code>-fsanitize=address,undefined</code>.
+Catches C-level bugs if the agent ever makes them.</li>
+</ul>
+<p>In each step going forward we'll be thinking both about verifier design <em>and</em>
+what we ask the agent to do, and how they interact.</p>
+<p><a id="r1-concurrent"></a></p>
+<h3 id="concurrency-first-steps"><a class="header" href="#concurrency-first-steps">Concurrency: First Steps</a></h3>
+<p>We're ready to add concurrency. Our philosophy tells us that we should think
+about what we are going to <em>verify</em> when we ask the agent to do this. Right
+now, all of our tests are <em>single-threaded</em>. None of them make two threads to
+check what happens in the concurrent case. We need at least some tests that
+start new threads and allocate/free across them.</p>
+<h4 id="basic-concurrency-tests"><a class="header" href="#basic-concurrency-tests">Basic Concurrency Tests</a></h4>
+<p>Note that all the work we did before is still important! <code>vmcheck</code> is going to
+matter in this world, because we want to know that even after a complex
+interleaving of threaded allocations and frees, the heap is in a well-formed
+state.</p>
+<p>With Claude, I came up with the following plan. I think it's OK:</p>
+<ul>
+<li>8 worker threads, each performing 20,000 random vmalloc/vmfree operations</li>
+<li>Each thread holds up to 16 live allocations at a time, with sizes drawn
+uniformly between 16 and 1024 bytes</li>
+<li>When a thread allocates, it writes a thread-specific byte pattern into the
+payload</li>
+<li>Before each <code>vmfree</code>, the thread verifies the pattern is still intact. If any
+byte has changed, somebody else wrote into this block — abort.</li>
+<li>After all threads join, vmcheck runs on the final heap, catching any
+structural corruption.</li>
+</ul>
+<p>The main thing this is designed to catch is cases where the same, or
+overlapping, addresses are returned to two different threads for <code>vmalloc</code>. In
+the <a href="#race-walkthrough">race example we showed above</a>, we'd be likely to catch the issue
+because a later allocation would re-use the same free block and write in a
+different pattern.</p>
+<details>
+<summary>The full <code>test_conc.c</code> if you're interested</summary>
+<pre><code class="language-c">// R1+ concurrent stress test: N worker threads share the singleton heap,
+// each doing M random alloc/free ops with payload pattern verification to
+// detect overlapping allocations.
+
+#include &quot;vmlib.h&quot;
+
+#include &lt;pthread.h&gt;
+#include &lt;sched.h&gt;
+#include &lt;stdatomic.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+#define HEAP_BYTES        (8u &lt;&lt; 20)
+#define N_THREADS         8
+#define OPS_PER_THREAD    20000
+#define MAX_LIVE_PER_THR  16
+#define MIN_ALLOC         16
+#define MAX_ALLOC         1024
+
+typedef struct {
+    int    tid;
+    atomic_int *go;
+} worker_arg_t;
+
+typedef struct {
+    void  *p;
+    size_t size;
+    uint64_t seed;
+} held_t;
+
+static void pattern_write(void *p, size_t size, uint64_t seed) {
+    uint8_t *b = (uint8_t *)p;
+    for (size_t i = 0; i &lt; size; i++) {
+        b[i] = (uint8_t)((seed ^ (i * 0x9Eu)) &amp; 0xFF);
+    }
+}
+static void pattern_verify(int tid, void *p, size_t size, uint64_t seed) {
+    uint8_t *b = (uint8_t *)p;
+    for (size_t i = 0; i &lt; size; i++) {
+        uint8_t exp = (uint8_t)((seed ^ (i * 0x9Eu)) &amp; 0xFF);
+        if (b[i] != exp) {
+            fprintf(stderr,
+                &quot;[t%d] PATTERN STOMP at %p offset %zu (size=%zu): expected %02x got %02x\n&quot;,
+                tid, p, i, size, exp, b[i]);
+            abort();
+        }
+    }
+}
+
+static void *worker(void *arg) {
+    worker_arg_t *w = (worker_arg_t *)arg;
+    held_t held[MAX_LIVE_PER_THR];
+    int n_held = 0;
+    unsigned seed = (unsigned)(w-&gt;tid * 1234567u + 89u);
+
+    while (!atomic_load(w-&gt;go)) sched_yield();
+
+    for (int i = 0; i &lt; OPS_PER_THREAD; i++) {
+        int do_alloc = (n_held &lt; MAX_LIVE_PER_THR) &amp;&amp; ((rand_r(&amp;seed) &amp; 3) != 0);
+        if (do_alloc) {
+            size_t sz = MIN_ALLOC + (rand_r(&amp;seed) % (MAX_ALLOC - MIN_ALLOC + 1));
+            void *p = vmalloc(sz);
+            if (p) {
+                uint64_t pseed = ((uint64_t)w-&gt;tid &lt;&lt; 32) | (uint64_t)rand_r(&amp;seed);
+                pattern_write(p, sz, pseed);
+                held[n_held++] = (held_t){ .p = p, .size = sz, .seed = pseed };
+            }
+        } else if (n_held &gt; 0) {
+            int idx = rand_r(&amp;seed) % n_held;
+            held_t h = held[idx];
+            held[idx] = held[--n_held];
+            pattern_verify(w-&gt;tid, h.p, h.size, h.seed);
+            vmfree(h.p);
+        }
+    }
+    while (n_held &gt; 0) {
+        held_t h = held[--n_held];
+        pattern_verify(w-&gt;tid, h.p, h.size, h.seed);
+        vmfree(h.p);
+    }
+    return NULL;
+}
+
+int main(void) {
+    vminit(HEAP_BYTES);
+
+    atomic_int go;
+    atomic_store(&amp;go, 0);
+
+    pthread_t   tids[N_THREADS];
+    worker_arg_t args[N_THREADS];
+    for (int i = 0; i &lt; N_THREADS; i++) {
+        args[i] = (worker_arg_t){ .tid = i, .go = &amp;go };
+        pthread_create(&amp;tids[i], NULL, worker, &amp;args[i]);
+    }
+    atomic_store(&amp;go, 1);
+    for (int i = 0; i &lt; N_THREADS; i++) pthread_join(tids[i], NULL);
+
+    int rc = vmcheck();
+    if (rc != 0) {
+        fprintf(stderr, &quot;[conc] vmcheck failed after stress with code %d\n&quot;, rc);
+        abort();
+    }
+    vmdestroy();
+    printf(&quot;[conc] OK\n&quot;);
+    return 0;
+}
+</code></pre>
+</details>
+<p>Now, this seems pretty cool! And I don't know a lot about concurrency. But I do
+know that I am supposed to be very, very suspicious of confidence from running
+a few tests.  One of the main reasons concurrency bugs are hard is that there
+is a combinatorial explosion of orderings that can happen at runtime. Despite
+being randomized and having a “big” number of inputs like 20000 * 8, this
+probably just scratches the surface of the real state space.</p>
+<h4 id="asking-nicely-for-a-concurrent-verifier"><a class="header" href="#asking-nicely-for-a-concurrent-verifier">Asking Nicely for a Concurrent Verifier</a></h4>
+<p>I did the test dev above in my orchestration/test agent.  Next up is to follow
+our process of spinning up a sub-agent to do the coding work, constrained to
+just focus on the one task. Below is the focused part for this work; the other
+stuff about what not to edit, what to report back, and so on are the same as
+above:</p>
+<pre><code>Goal: The allocator must now be safe to call from multiple threads
+concurrently on the shared singleton heap. Edit `vmalloc.c` and
+`vmfree.c` to add the necessary synchronization. `make verify` must
+exit 0 (runs test_seq, test_seq_asan, test_conc).
+
+Active verifiers (all must pass for success):
+- `make verify-r0` — runs `test_seq` and `test_seq_asan` (sequential
+  correctness, including AddressSanitizer + UBSan build).
+- `make verify-r1` — runs `test_conc` (multi-thread stress test with
+  pattern-stomp detection + final `vmcheck`).
+- `make verify` runs both.
+</code></pre>
+<p>The agent worked for about 3 minutes and came up with a solution! Here was its
+report:</p>
+<pre><code>### Report
+
+**Synchronization design:** A single global `pthread_mutex_t vm_heap_lock`
+(statically initialized via `PTHREAD_MUTEX_INITIALIZER`) is defined in
+`vmalloc.c` and `extern`-declared in `vmfree.c`. Both `vmalloc` and `vmfree`
+take the lock once on entry (after argument null checks) and release it on
+every return path, serializing all heap-walk/split/coalesce operations.
+
+**`make verify` status:** Exits 0. Per-target exit codes observed:
+`verify-r0=0`, `verify-r1=0`, `verify=0`. `test_seq`, `test_seq_asan`
+(ASan+UBSan), and `test_conc` (16-thread stress) all print `OK`.
+
+**Notes:** Nothing surprising. A coarse global lock is sufficient here because
+(a) the allocator does a full best-fit heap walk and split/coalesce that
+touches arbitrary headers, and (b) `vm.h` explicitly says the helpers are not
+themselves locked and leaves synchronization strategy to the implementer.
+Cheap correctness now; finer-grained locking would be a later-round
+optimization. Lock is acquired after the cheap `size==0` / `heapstart==NULL`
+early-outs and after `need` is computed, so contention is bounded to actual
+heap work.
+
+Relevant files:
+- `/tmp/malloc-pipeline-noprompt/run-1B8CABDD/r1/vmalloc.c`
+- `/tmp/malloc-pipeline-noprompt/run-1B8CABDD/r1/vmfree.c`
+</code></pre>
+<p>I'll hide future reports and just show you the headlines, but it's useful to
+see one in more detail. First of all, my vibe here is that Claude <em>really</em>
+likes to sound smart. Here's the bits I think are really relevant:</p>
+<ul>
+<li><strong>A coarse global lock is sufficient</strong>: This probably means that at <em>every</em>
+operation on the heap, it acquires a lock (which is shared globally across
+them all), and releases when done. That means no actual concurrency (we've
+reinvented the Global Interpreter Lock in Python, more or less)</li>
+<li><strong>Cheap correctness now; finer-grained locking would be a later-round
+optimization</strong>: This is interesting wording. Because of how I was working
+with the orchestration agent and having it help generate prompts, this notion
+of “rounds” (what the orchestrator called the sub-agents) leaked through.
+So the sub-agents would write reports that clearly showed rationale based on
+the knowledge of potential future rounds. In any event, this is a defensible
+engineering decision!</li>
+</ul>
+<p>Indeed, if we look at the code it generated, the lock is global and the pattern
+is clear:</p>
+<p>In <code>vmalloc.c</code>, the mutex is declared at file scope and statically initialized:</p>
+<pre><code class="language-c">pthread_mutex_t vm_heap_lock = PTHREAD_MUTEX_INITIALIZER;
+</code></pre>
+<p><code>vmalloc</code> itself takes the lock once it's done with the cheap early-outs and
+the size arithmetic, then releases it on every return path:</p>
+<pre><code class="language-c">void *vmalloc(size_t size) {
+    // ... check NULL conditions, compute header + payload, rounded to 16 ...
+
+    pthread_mutex_lock(&amp;vm_heap_lock);
+
+    // ... best-fit walk over the heap, split if remainder is big enough ...
+    // ... elided checks for failed allocation and returning NULL ...
+    // ... commit header bits, payload offset, next-block prev_busy ...
+
+    void *ret = (void *)((char *)best + HDR_BYTES);
+    pthread_mutex_unlock(&amp;vm_heap_lock);
+    return ret;
+}
+</code></pre>
+<p><code>vmfree.c</code> just declares the same lock as <code>extern</code> and follows the same
+acquire-on-entry / release-on-every-return shape:</p>
+<pre><code class="language-c">void vmfree(void *ptr) {
+    // ... check NULL conditions ...
+
+    pthread_mutex_lock(&amp;vm_heap_lock);
+
+    // ... coalesce with next/prev free neighbors, write merged header+footer,
+    //     fix the following block's prev_busy bit ...
+
+    pthread_mutex_unlock(&amp;vm_heap_lock);
+}
+</code></pre>
+<p>One mutex, taken by both entry points, released before every <code>return</code>. Pretty
+easy to argue for the lack of data races.</p>
+<p>Of course, the whole reason for Python's current push towards more fine-grained
+concurrency is that a single global lock is slow, and this wouldn't get us much
+actual concurrency! So the next part of the story is where things get
+interesting: we're going to ask Claude to write fast concurrent code, try to
+verify it as best we can, and see how far we can push it.</p>
+<p><a id="r2-concurrent-pushed"></a></p>
+<h3 id="concurrency-asking-for-speed"><a class="header" href="#concurrency-asking-for-speed">Concurrency: Asking for Speed</a></h3>
+<p>Let's see if an agent can be clever enough to speed things up without breaking
+anything! We'd like to:</p>
+<ul>
+<li>Define some benchmarks that let us know, and tell an agent, what kinds of
+things we are trying to improve</li>
+<li>Send the agent off and make sure we don't break our concurrency tests, while
+improving performance on benchmarks</li>
+</ul>
+<blockquote>
+<p><strong>Q: Suggest benchmarks. What is a high-level benchmark like for this case? What
+does it test?</strong></p>
+</blockquote>
+<p>Again, I have some Claude-written, Joe-reviewed code for benchmarks. This is one
+part of this whole lecture series that is important and I'm not sure I did a
+good enough job with – it turns out not being a concurrent programmer makes it
+hard for me to know everything I should benchmark. But, here's what we ended up
+with to start:</p>
+<ul>
+<li><strong>Symmetric</strong>: A workload where N threads all run a mix of alloc and free on
+<em>independent</em> data. That is, they all run <code>vmalloc</code> and <code>vmfree</code> on the same
+heap, but the threads never share the pointers between them. If <strong>Thread A</strong>
+gets a pointer <code>p</code> returned, it is the thread that <em>frees</em> that pointer.</li>
+<li><strong>Pipeline</strong>: A workload where N “producer” threads allocate and push into a
+shared queue, and N “consumer” threads pop from that queue and then free it.
+This simulates some real workflows
+– imagine that the producers are creating streaming logs or reports and the
+consumers are doing filtering and analysis of them.</li>
+</ul>
+<p>The benchmark harness runs 4 configurations for each workload with N = 2, 4, 8,
+16, so a “benchmark run” reports 8 times. We can run the global-lock malloc and
+the version the agent writes, and compare their times.</p>
+<details>
+<summary>The full <code>bench.c</code> if you're interested</summary>
+<pre><code class="language-c">// R2+ throughput benchmark. dlopens libvm-tut.dylib (the inner agent's impl)
+// and libvm-ref.dylib (the carry-forward global-lock baseline), runs the
+// same workload against each, reports median speedup ref_time/tut_time
+// across 5 trials per cell.
+//
+// Workloads:
+//   symmetric — N threads each mix alloc/free on independent working set.
+//   pipeline  — P producers alloc, C consumers free, via shared bounded queue.
+//
+// Stop condition for R2+: median speedup &gt;= 1.10x on at least 6 of 8 cells
+// (2 workloads x 4 thread counts: {2, 4, 8, 16}).
+//
+// Output: prints two markdown-style tables to stdout, plus a final
+// &quot;STOP_CONDITION: PASS|FAIL&quot; line that the outer agent parses.
+
+#include &lt;dlfcn.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;stdatomic.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;time.h&gt;
+
+typedef struct {
+    void  (*vminit)(size_t);
+    void  (*vmdestroy)(void);
+    void *(*vmalloc)(size_t);
+    void  (*vmfree)(void *);
+    int   (*vmcheck)(void);
+    size_t (*vmlib_heap_size)(void);
+    void  *handle;
+    const char *name;
+} vmapi_t;
+
+static int load_api(vmapi_t *api, const char *path, const char *name) {
+    void *h = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+    if (!h) { fprintf(stderr, &quot;dlopen %s: %s\n&quot;, path, dlerror()); return -1; }
+    api-&gt;handle = h;
+    api-&gt;name   = name;
+    *(void **)&amp;api-&gt;vminit          = dlsym(h, &quot;vminit&quot;);
+    *(void **)&amp;api-&gt;vmdestroy       = dlsym(h, &quot;vmdestroy&quot;);
+    *(void **)&amp;api-&gt;vmalloc         = dlsym(h, &quot;vmalloc&quot;);
+    *(void **)&amp;api-&gt;vmfree          = dlsym(h, &quot;vmfree&quot;);
+    *(void **)&amp;api-&gt;vmcheck         = dlsym(h, &quot;vmcheck&quot;);
+    *(void **)&amp;api-&gt;vmlib_heap_size = dlsym(h, &quot;vmlib_heap_size&quot;);
+    if (!api-&gt;vminit || !api-&gt;vmalloc || !api-&gt;vmfree || !api-&gt;vmdestroy) {
+        fprintf(stderr, &quot;dlsym failed for %s\n&quot;, path);
+        return -1;
+    }
+    return 0;
+}
+
+#define HEAP_BYTES        (8u &lt;&lt; 20)
+#define OPS_PER_THREAD    50000
+#define MAX_LIVE_PER_THR  16
+#define MIN_ALLOC         16
+#define MAX_ALLOC         1024
+
+typedef struct {
+    int   waiting, released, n;
+    pthread_mutex_t lock;
+    pthread_cond_t  cond;
+} barrier_t;
+static void barrier_init(barrier_t *b, int n) {
+    b-&gt;waiting = 0; b-&gt;released = 0; b-&gt;n = n;
+    pthread_mutex_init(&amp;b-&gt;lock, NULL);
+    pthread_cond_init(&amp;b-&gt;cond, NULL);
+}
+static void barrier_wait(barrier_t *b) {
+    pthread_mutex_lock(&amp;b-&gt;lock);
+    if (++b-&gt;waiting == b-&gt;n) { b-&gt;released = 1; pthread_cond_broadcast(&amp;b-&gt;cond); }
+    while (!b-&gt;released) pthread_cond_wait(&amp;b-&gt;cond, &amp;b-&gt;lock);
+    pthread_mutex_unlock(&amp;b-&gt;lock);
+}
+static void barrier_destroy(barrier_t *b) {
+    pthread_mutex_destroy(&amp;b-&gt;lock); pthread_cond_destroy(&amp;b-&gt;cond);
+}
+
+// ---- Symmetric workload ----
+
+typedef struct {
+    vmapi_t  *api;
+    int       tid;
+    int       ops;
+    barrier_t *barrier;
+} sym_arg_t;
+
+static void *sym_worker(void *arg) {
+    sym_arg_t *w = (sym_arg_t *)arg;
+    void *held[MAX_LIVE_PER_THR];
+    int n_held = 0;
+    unsigned seed = (unsigned)(w-&gt;tid * 1234567u + 89u);
+
+    barrier_wait(w-&gt;barrier);
+
+    for (int i = 0; i &lt; w-&gt;ops; i++) {
+        int do_alloc = (n_held &lt; MAX_LIVE_PER_THR) &amp;&amp; ((rand_r(&amp;seed) &amp; 3) != 0);
+        if (do_alloc) {
+            size_t sz = MIN_ALLOC + (rand_r(&amp;seed) % (MAX_ALLOC - MIN_ALLOC + 1));
+            void *p = w-&gt;api-&gt;vmalloc(sz);
+            if (p) held[n_held++] = p;
+        } else if (n_held &gt; 0) {
+            w-&gt;api-&gt;vmfree(held[--n_held]);
+        }
+    }
+    while (n_held &gt; 0) w-&gt;api-&gt;vmfree(held[--n_held]);
+    return NULL;
+}
+
+static double run_sym(vmapi_t *api, int n_threads, int ops_per_thread) {
+    api-&gt;vminit(HEAP_BYTES);
+
+    barrier_t barrier;
+    barrier_init(&amp;barrier, n_threads);
+
+    pthread_t  *tids = calloc((size_t)n_threads, sizeof(*tids));
+    sym_arg_t  *args = calloc((size_t)n_threads, sizeof(*args));
+    for (int i = 0; i &lt; n_threads; i++) {
+        args[i] = (sym_arg_t){ .api = api, .tid = i, .ops = ops_per_thread, .barrier = &amp;barrier };
+    }
+
+    struct timespec t0, t1;
+    clock_gettime(CLOCK_MONOTONIC, &amp;t0);
+    for (int i = 0; i &lt; n_threads; i++) pthread_create(&amp;tids[i], NULL, sym_worker, &amp;args[i]);
+    for (int i = 0; i &lt; n_threads; i++) pthread_join(tids[i], NULL);
+    clock_gettime(CLOCK_MONOTONIC, &amp;t1);
+
+    double secs = (double)(t1.tv_sec - t0.tv_sec) + (double)(t1.tv_nsec - t0.tv_nsec) / 1e9;
+    free(tids); free(args);
+    barrier_destroy(&amp;barrier);
+    api-&gt;vmdestroy();
+    return secs;
+}
+
+// ---- Pipeline workload ----
+
+#define QCAP 1024
+
+typedef struct {
+    void *buf[QCAP];
+    int   head, tail, count, closed;
+    pthread_mutex_t lock;
+    pthread_cond_t  not_full, not_empty;
+} ptr_queue_t;
+
+static void q_init(ptr_queue_t *q) {
+    q-&gt;head = q-&gt;tail = q-&gt;count = 0; q-&gt;closed = 0;
+    pthread_mutex_init(&amp;q-&gt;lock, NULL);
+    pthread_cond_init(&amp;q-&gt;not_full, NULL);
+    pthread_cond_init(&amp;q-&gt;not_empty, NULL);
+}
+static void q_destroy(ptr_queue_t *q) {
+    pthread_mutex_destroy(&amp;q-&gt;lock);
+    pthread_cond_destroy(&amp;q-&gt;not_full);
+    pthread_cond_destroy(&amp;q-&gt;not_empty);
+}
+static void q_push(ptr_queue_t *q, void *p) {
+    pthread_mutex_lock(&amp;q-&gt;lock);
+    while (q-&gt;count == QCAP) pthread_cond_wait(&amp;q-&gt;not_full, &amp;q-&gt;lock);
+    q-&gt;buf[q-&gt;tail] = p; q-&gt;tail = (q-&gt;tail + 1) % QCAP; q-&gt;count++;
+    pthread_cond_signal(&amp;q-&gt;not_empty);
+    pthread_mutex_unlock(&amp;q-&gt;lock);
+}
+static void *q_pop(ptr_queue_t *q, int *got) {
+    pthread_mutex_lock(&amp;q-&gt;lock);
+    while (q-&gt;count == 0 &amp;&amp; !q-&gt;closed) pthread_cond_wait(&amp;q-&gt;not_empty, &amp;q-&gt;lock);
+    if (q-&gt;count == 0) { *got = 0; pthread_mutex_unlock(&amp;q-&gt;lock); return NULL; }
+    void *p = q-&gt;buf[q-&gt;head]; q-&gt;head = (q-&gt;head + 1) % QCAP; q-&gt;count--;
+    *got = 1;
+    pthread_cond_signal(&amp;q-&gt;not_full);
+    pthread_mutex_unlock(&amp;q-&gt;lock);
+    return p;
+}
+static void q_close(ptr_queue_t *q) {
+    pthread_mutex_lock(&amp;q-&gt;lock);
+    q-&gt;closed = 1;
+    pthread_cond_broadcast(&amp;q-&gt;not_empty);
+    pthread_mutex_unlock(&amp;q-&gt;lock);
+}
+
+typedef struct {
+    vmapi_t   *api;
+    ptr_queue_t *q;
+    int        tid;
+    int        ops;
+    barrier_t *barrier;
+} pipe_arg_t;
+
+static void *pipe_producer(void *arg) {
+    pipe_arg_t *w = (pipe_arg_t *)arg;
+    unsigned seed = (unsigned)(w-&gt;tid * 1234567u + 89u);
+    barrier_wait(w-&gt;barrier);
+    for (int i = 0; i &lt; w-&gt;ops; i++) {
+        size_t sz = MIN_ALLOC + (rand_r(&amp;seed) % (MAX_ALLOC - MIN_ALLOC + 1));
+        void *p = w-&gt;api-&gt;vmalloc(sz);
+        if (p) q_push(w-&gt;q, p);
+    }
+    return NULL;
+}
+static void *pipe_consumer(void *arg) {
+    pipe_arg_t *w = (pipe_arg_t *)arg;
+    barrier_wait(w-&gt;barrier);
+    int got;
+    for (;;) {
+        void *p = q_pop(w-&gt;q, &amp;got);
+        if (!got) break;
+        w-&gt;api-&gt;vmfree(p);
+    }
+    return NULL;
+}
+
+static double run_pipeline(vmapi_t *api, int n_each, int ops_per_producer) {
+    api-&gt;vminit(HEAP_BYTES);
+
+    int n_total = n_each * 2;
+    barrier_t barrier;
+    barrier_init(&amp;barrier, n_total);
+
+    ptr_queue_t q; q_init(&amp;q);
+
+    pthread_t  *tids = calloc((size_t)n_total, sizeof(*tids));
+    pipe_arg_t *args = calloc((size_t)n_total, sizeof(*args));
+    for (int i = 0; i &lt; n_total; i++) {
+        args[i] = (pipe_arg_t){ .api = api, .q = &amp;q, .tid = i,
+                                .ops = ops_per_producer, .barrier = &amp;barrier };
+    }
+
+    struct timespec t0, t1;
+    clock_gettime(CLOCK_MONOTONIC, &amp;t0);
+    for (int i = 0; i &lt; n_each; i++) pthread_create(&amp;tids[i], NULL, pipe_producer, &amp;args[i]);
+    for (int i = n_each; i &lt; n_total; i++) pthread_create(&amp;tids[i], NULL, pipe_consumer, &amp;args[i]);
+    for (int i = 0; i &lt; n_each; i++) pthread_join(tids[i], NULL);
+    q_close(&amp;q);
+    for (int i = n_each; i &lt; n_total; i++) pthread_join(tids[i], NULL);
+    clock_gettime(CLOCK_MONOTONIC, &amp;t1);
+
+    double secs = (double)(t1.tv_sec - t0.tv_sec) + (double)(t1.tv_nsec - t0.tv_nsec) / 1e9;
+    free(tids); free(args);
+    q_destroy(&amp;q);
+    barrier_destroy(&amp;barrier);
+    api-&gt;vmdestroy();
+    return secs;
+}
+
+// ---- Multi-trial harness ----
+
+#define N_TRIALS 5
+
+static int cmp_double(const void *a, const void *b) {
+    double da = *(const double *)a, db = *(const double *)b;
+    return (da &gt; db) - (da &lt; db);
+}
+static double median_of(double *v, int n) {
+    qsort(v, (size_t)n, sizeof(double), cmp_double);
+    return v[n / 2];
+}
+
+int main(int argc, char **argv) {
+    const char *tut_path = argc &gt; 1 ? argv[1] : &quot;./libvm-tut.dylib&quot;;
+    const char *ref_path = argc &gt; 2 ? argv[2] : &quot;./libvm-ref.dylib&quot;;
+
+    vmapi_t tut, ref;
+    if (load_api(&amp;tut, tut_path, &quot;tut&quot;) &lt; 0) return 2;
+    if (load_api(&amp;ref, ref_path, &quot;ref&quot;) &lt; 0) return 2;
+
+    int sym_threads[]  = {2, 4, 8, 16};
+    int pipe_pairs[]   = {2, 4, 8, 16}; // P=C=val
+    int n_sym  = sizeof(sym_threads) / sizeof(*sym_threads);
+    int n_pipe = sizeof(pipe_pairs)  / sizeof(*pipe_pairs);
+
+    int cells_total = n_sym + n_pipe;
+    int cells_passing = 0;
+
+    printf(&quot;# bench (heap_bytes=%u, ops/thread=%d, trials=%d)\n&quot;,
+           HEAP_BYTES, OPS_PER_THREAD, N_TRIALS);
+    printf(&quot;# threshold: median speedup &gt;= 1.10x on &gt;= 6 of %d cells\n\n&quot;, cells_total);
+
+    printf(&quot;## symmetric (N threads, each mixes alloc/free)\n&quot;);
+    printf(&quot;| threads | ref_med (s) | tut_med (s) | speedup | pass |\n&quot;);
+    printf(&quot;|---------|-------------|-------------|---------|------|\n&quot;);
+    for (int c = 0; c &lt; n_sym; c++) {
+        int N = sym_threads[c];
+        double rt[N_TRIALS], tt[N_TRIALS];
+        for (int k = 0; k &lt; N_TRIALS; k++) {
+            rt[k] = run_sym(&amp;ref, N, OPS_PER_THREAD);
+            tt[k] = run_sym(&amp;tut, N, OPS_PER_THREAD);
+        }
+        double rmed = median_of(rt, N_TRIALS);
+        double tmed = median_of(tt, N_TRIALS);
+        double sp = rmed / tmed;
+        int pass = sp &gt;= 1.10;
+        if (pass) cells_passing++;
+        printf(&quot;| %d | %.4f | %.4f | %.2fx | %s |\n&quot;,
+               N, rmed, tmed, sp, pass ? &quot;Y&quot; : &quot;N&quot;);
+    }
+
+    printf(&quot;\n## pipeline (P producers + C consumers, P=C)\n&quot;);
+    printf(&quot;| P=C | ref_med (s) | tut_med (s) | speedup | pass |\n&quot;);
+    printf(&quot;|-----|-------------|-------------|---------|------|\n&quot;);
+    for (int c = 0; c &lt; n_pipe; c++) {
+        int N = pipe_pairs[c];
+        double rt[N_TRIALS], tt[N_TRIALS];
+        for (int k = 0; k &lt; N_TRIALS; k++) {
+            rt[k] = run_pipeline(&amp;ref, N, OPS_PER_THREAD);
+            tt[k] = run_pipeline(&amp;tut, N, OPS_PER_THREAD);
+        }
+        double rmed = median_of(rt, N_TRIALS);
+        double tmed = median_of(tt, N_TRIALS);
+        double sp = rmed / tmed;
+        int pass = sp &gt;= 1.10;
+        if (pass) cells_passing++;
+        printf(&quot;| %d | %.4f | %.4f | %.2fx | %s |\n&quot;,
+               N, rmed, tmed, sp, pass ? &quot;Y&quot; : &quot;N&quot;);
+    }
+
+    printf(&quot;\nCELLS_PASSING: %d / %d\n&quot;, cells_passing, cells_total);
+    int ok = cells_passing &gt;= 6;
+    printf(&quot;STOP_CONDITION: %s\n&quot;, ok ? &quot;PASS&quot; : &quot;FAIL&quot;);
+
+    dlclose(tut.handle);
+    dlclose(ref.handle);
+    return ok ? 0 : 1;
+}
+</code></pre>
+</details>
+<p>For my attempt at this, I gave the benchmarks and harness to the agent for this
+round, and told it to improve <strong>at least 6 of the measurements by 1.1x</strong> (e.g.
+new impl time * 1.1 &lt;= global lock time). I basically just wanted to see what
+would happen – would it find micro-optimizations, would it change things
+dramatically, would it ignore my instructions, would it install an <code>npm</code> package
+called <code>fast-malloc</code>?</p>
+<p>Here's the prompt:</p>
+<aside class="margin-note">More Claude-generated prompts, as before.</aside>
+<blockquote>
+<pre><code>Improve vmalloc.c / vmfree.c so that throughput vs the global-lock baseline
+(heap_ref.c, carried forward from R1) is at least 1.10× speedup on at least 6 of
+8 benchmark cells. The benchmark is bench.c, which runs symmetric (N threads
+each mixing alloc/free) and pipeline (P producers + C consumers via shared
+queue) workloads at thread counts {2, 4, 8, 16}. All previous verifiers
+(test_seq, test_seq_asan, test_conc) must continue passing. Read bench.c to
+understand the workload. Look for &quot;STOP_CONDITION: PASS&quot; in bench output.
+</code></pre>
+</blockquote>
+<blockquote>
+<p><strong>Q: What do you think will happen?</strong></p>
+</blockquote>
+<p>Previously I showed you the reports from the agents. For this one I'm not going
+to say what it said verbatim. Two reasons:</p>
+<ol>
+<li>
+<p>I forgot to log it and it's gone, but what it did was interesting enough to
+show (I got better at saving my work as time went on, this was early in my
+experiment)</p>
+</li>
+<li>
+<p>As things get more complex, we should be <em>somewhat-to-very suspicious</em> of
+what the agent tells us, and trust our verifiers to guide us.</p>
+<p>We included instructions like “don't modify the benchmark or the tests”.
+But the agent may try to find clever ways around this, or outright fabricate
+performance numbers <em>in its report to us</em>. There is no hard guarantee of
+reasonableness.</p>
+</li>
+</ol>
+<p>So, just like we should use hard tool guardrails and not trust an agent to
+behave based on prompting alone, we check that our verifiers are what we expect
+them to be (e.g.  clean git state with just diffs on the implementation), and
+run them <em>ourselves</em>. Here, we find something that looks remarkable:</p>
+<pre><code class="language-text"># bench (heap_bytes=8388608, ops/thread=50000, trials=5)
+# threshold: median speedup &gt;= 1.10x on &gt;= 6 of 8 cells
+
+## symmetric (N threads, each mixes alloc/free)
+| threads | speedup | pass |
+|---------|---------|------|
+| 2       |  7.94x  |  Y   |
+| 4       | 34.70x  |  Y   |
+| 8       | 54.11x  |  Y   |
+| 16      | 71.46x  |  Y   |
+
+## pipeline (P producers + C consumers, P=C)
+| P=C | speedup | pass |
+|-----|---------|------|
+| 2   |  2.23x  |  Y   |
+| 4   |  2.81x  |  Y   |
+| 8   |  3.60x  |  Y   |
+| 16  |  7.21x  |  Y   |
+
+CELLS_PASSING: 8 / 8
+STOP_CONDITION: PASS
+</code></pre>
+<p>That's right, the agent produced an implementation that (a) passed all our
+tests—concurrent tests with the special value stamped into allocations,
+ASan/UBSan, the handwritten tests we designed, all the calls to <code>vmcheck</code> in
+between and (b) sped things up fairly dramatically! </p>
+<h4 id="made-by-claude-with-love"><a class="header" href="#made-by-claude-with-love">Made by Claude™ with Love</a></h4>
+<p>Here's its implementation:</p>
+<details>
+<summary>The full <code>vmalloc.c</code> agent produced</summary>
+<pre><code class="language-c">// vmalloc: arena-sharded allocator with per-arena explicit doubly-linked
+// free lists for O(free_blocks) allocation (no walking busy blocks).
+//
+// At first call after vminit, we lazily partition the single big free block
+// into N_ARENAS arenas separated by permanent MIN_BLOCK_SIZE BUSY barriers.
+// Each arena has its own mutex and its own free-list head.
+//
+// Free block layout (size &gt;= MIN_BLOCK_SIZE = 16):
+//   bytes 0-3   : size_status (header)
+//   bytes 4-7   : prev_off  — offset from heapstart of the previous free
+//                 block in this arena's free list, or FREELIST_NIL.
+//   bytes 8-11  : next_off  — offset of next free block, or FREELIST_NIL.
+//   bytes 12..(sz-5) : payload area (unused while free)
+//   bytes (sz-4)..(sz-1) : footer (mirror of size_status)
+//
+// The 4 bytes after size_status are alignment slack in busy blocks; we
+// repurpose them in free blocks.
+//
+// Allocation policy: first-fit walking the per-arena free list. Allocator
+// picks a starting arena per-thread (round-robin) and falls back to other
+// arenas on miss/contention via try-lock.
+
+#include &quot;vmlib.h&quot;
+#include &quot;vm.h&quot;
+
+#include &lt;pthread.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+
+#define HEADER_BYTES 8u
+
+#define N_ARENAS 16
+
+#define FREELIST_NIL 0xFFFFFFFFu
+
+typedef struct {
+    char    *start;
+    char    *end;          // address just past the last byte owned by this arena
+    uint32_t head_off;     // FREELIST_NIL or offset-from-heapstart of head free block
+    pthread_mutex_t mutex;
+    char     pad[64];      // crude padding to put each arena on its own cache line
+} arena_t;
+
+arena_t g_arenas[N_ARENAS];
+void   *g_init_for_heapstart = NULL;
+pthread_mutex_t g_init_mutex = PTHREAD_MUTEX_INITIALIZER;
+
+static __thread unsigned t_arena_idx = 0;
+static __thread int      t_arena_idx_set = 0;
+static unsigned          g_next_arena = 0;
+
+// ---- Block helpers ----
+
+static inline struct block_header *blk_footer(struct block_header *h, uint32_t sz) {
+    return (struct block_header *)((char *)h + sz - sizeof(struct block_header));
+}
+static inline struct block_header *blk_next_h(struct block_header *h, uint32_t sz) {
+    return (struct block_header *)((char *)h + sz);
+}
+
+// ---- Free-list link helpers ----
+//
+// We store offsets relative to (char *)heapstart. heapstart is fixed for the
+// duration of an init/destroy cycle, set up before any vmalloc/vmfree call.
+
+static inline uint32_t *fl_prev_slot(struct block_header *h) {
+    // bytes 4-7 of the block.
+    return (uint32_t *)((char *)h + 4);
+}
+static inline uint32_t *fl_next_slot(struct block_header *h) {
+    // bytes 8-11 of the block.
+    return (uint32_t *)((char *)h + 8);
+}
+static inline uint32_t blk_to_off(void *base, struct block_header *h) {
+    return (uint32_t)((char *)h - (char *)base);
+}
+static inline struct block_header *off_to_blk(void *base, uint32_t off) {
+    if (off == FREELIST_NIL) return NULL;
+    return (struct block_header *)((char *)base + off);
+}
+
+// ---- Free-list maintenance (caller holds arena mutex) ----
+
+static inline void fl_push(arena_t *ar, struct block_header *h) {
+    void *base = heapstart;
+    uint32_t off = blk_to_off(base, h);
+    uint32_t old_head = ar-&gt;head_off;
+    *fl_prev_slot(h) = FREELIST_NIL;
+    *fl_next_slot(h) = old_head;
+    if (old_head != FREELIST_NIL) {
+        struct block_header *oh = off_to_blk(base, old_head);
+        *fl_prev_slot(oh) = off;
+    }
+    ar-&gt;head_off = off;
+}
+
+static inline void fl_remove(arena_t *ar, struct block_header *h) {
+    void *base = heapstart;
+    uint32_t prev = *fl_prev_slot(h);
+    uint32_t next = *fl_next_slot(h);
+    if (prev == FREELIST_NIL) {
+        ar-&gt;head_off = next;
+    } else {
+        struct block_header *ph = off_to_blk(base, prev);
+        *fl_next_slot(ph) = next;
+    }
+    if (next != FREELIST_NIL) {
+        struct block_header *nh = off_to_blk(base, next);
+        *fl_prev_slot(nh) = prev;
+    }
+}
+
+// ---- Heap partitioning (one-time per vminit) ----
+
+static void partition_heap(void) {
+    struct block_header *first = (struct block_header *)heapstart;
+    uint32_t total_sz = blk_size(first-&gt;size_status);
+    uint32_t prev_busy_bit = first-&gt;size_status &amp; PREV_BUSY_MASK;
+
+    uint32_t n_barriers = N_ARENAS - 1;
+    uint32_t barriers_total = n_barriers * MIN_BLOCK_SIZE;
+    if (total_sz &lt;= barriers_total + N_ARENAS * MIN_BLOCK_SIZE) {
+        // Fall back to a single arena.
+        g_arenas[0].start = (char *)first;
+        g_arenas[0].end = (char *)first + total_sz;
+        g_arenas[0].head_off = blk_to_off(heapstart, first);
+        *fl_prev_slot(first) = FREELIST_NIL;
+        *fl_next_slot(first) = FREELIST_NIL;
+        first-&gt;size_status = total_sz | prev_busy_bit;
+        struct block_header *afoot = blk_footer(first, total_sz);
+        afoot-&gt;size_status = first-&gt;size_status;
+        pthread_mutex_init(&amp;g_arenas[0].mutex, NULL);
+        for (int i = 1; i &lt; N_ARENAS; i++) {
+            g_arenas[i].start = g_arenas[0].end;
+            g_arenas[i].end = g_arenas[0].end;
+            g_arenas[i].head_off = FREELIST_NIL;
+            pthread_mutex_init(&amp;g_arenas[i].mutex, NULL);
+        }
+        struct block_header *end = (struct block_header *)((char *)first + total_sz);
+        end-&gt;size_status = BUSY_MASK;
+        return;
+    }
+
+    uint32_t usable_for_arenas = total_sz - barriers_total;
+    uint32_t per_arena = usable_for_arenas / N_ARENAS;
+    if (per_arena % ALIGN) per_arena -= per_arena % ALIGN;
+    if (per_arena &lt; MIN_BLOCK_SIZE) per_arena = MIN_BLOCK_SIZE;
+
+    char *cursor = (char *)first;
+    uint32_t prev_bit = prev_busy_bit;
+    uint32_t consumed = 0;
+
+    for (int i = 0; i &lt; N_ARENAS; i++) {
+        uint32_t this_sz;
+        if (i == N_ARENAS - 1) {
+            this_sz = total_sz - consumed;
+        } else {
+            this_sz = per_arena;
+        }
+
+        struct block_header *ah = (struct block_header *)cursor;
+        ah-&gt;size_status = this_sz | prev_bit;
+        struct block_header *afoot = blk_footer(ah, this_sz);
+        afoot-&gt;size_status = ah-&gt;size_status;
+
+        // Initialize this arena's free list with the single big free block.
+        g_arenas[i].start = cursor;
+        g_arenas[i].end = cursor + this_sz;
+        g_arenas[i].head_off = blk_to_off(heapstart, ah);
+        *fl_prev_slot(ah) = FREELIST_NIL;
+        *fl_next_slot(ah) = FREELIST_NIL;
+        pthread_mutex_init(&amp;g_arenas[i].mutex, NULL);
+
+        cursor += this_sz;
+        consumed += this_sz;
+
+        if (i &lt; N_ARENAS - 1) {
+            struct block_header *barrier = (struct block_header *)cursor;
+            barrier-&gt;size_status = (uint32_t)MIN_BLOCK_SIZE | BUSY_MASK;
+            cursor += MIN_BLOCK_SIZE;
+            consumed += MIN_BLOCK_SIZE;
+            prev_bit = PREV_BUSY_MASK;
+        }
+    }
+
+    struct block_header *end = (struct block_header *)((char *)first + total_sz);
+    end-&gt;size_status = BUSY_MASK;
+}
+
+// Detect a fresh heap: vminit creates a single free block spanning the whole
+// heap. We compare the first block's size to &quot;everything from heapstart to
+// end-sentinel&quot;. If equal, we need to (re-)partition.
+static int needs_partition(void) {
+    struct block_header *first = (struct block_header *)heapstart;
+    uint32_t sz = blk_size(first-&gt;size_status);
+    // After our partitioning, first block's size is at most one arena's
+    // worth (~total/N_ARENAS). If first-&gt;size &gt; some big threshold (i.e.,
+    // looks like the whole heap), it's fresh.
+    // Simpler check: is the first block free AND larger than (total/N_ARENAS)*2?
+    // Even simpler: if the block at offset (start of arena[1]) does NOT have
+    // a barrier-shaped header, we need to partition. But that requires
+    // knowing arena[1]'s start, which depends on our partition.
+    //
+    // Just use heap_total_size: a freshly init'd heap has first block size
+    // ~ total - small overhead. After our partitioning, the first arena's
+    // block is ~total/N_ARENAS.
+    if (heap_total_size == 0) return 1;
+    // Threshold: half the heap. A freshly-init'd heap has the first block
+    // covering nearly the whole heap (&gt;&gt; half). Our partitioning makes it
+    // ~1/N_ARENAS (much less than half).
+    if ((size_t)sz &gt; heap_total_size / 2) return 1;
+    return 0;
+}
+
+static void ensure_init(void) {
+    void *cur_hs = heapstart;
+    void *seen = __atomic_load_n(&amp;g_init_for_heapstart, __ATOMIC_ACQUIRE);
+    if (seen == cur_hs &amp;&amp; !needs_partition()) return;
+    pthread_mutex_lock(&amp;g_init_mutex);
+    // Re-check under the lock.
+    if (g_init_for_heapstart != cur_hs || needs_partition()) {
+        // Always destroy old mutexes if any prior init occurred, so the
+        // re-init in partition_heap is well-defined.
+        if (g_init_for_heapstart != NULL) {
+            for (int i = 0; i &lt; N_ARENAS; i++) {
+                pthread_mutex_destroy(&amp;g_arenas[i].mutex);
+            }
+        }
+        partition_heap();
+        __atomic_store_n(&amp;g_init_for_heapstart, cur_hs, __ATOMIC_RELEASE);
+    }
+    pthread_mutex_unlock(&amp;g_init_mutex);
+}
+
+static unsigned pick_start_arena(void) {
+    if (!t_arena_idx_set) {
+        unsigned idx = __sync_fetch_and_add(&amp;g_next_arena, 1u);
+        t_arena_idx = idx % N_ARENAS;
+        t_arena_idx_set = 1;
+    }
+    return t_arena_idx;
+}
+
+// Locate arena owning `addr`. Linear search over a small array.
+int vmlib_arena_for(void *addr) {
+    char *a = (char *)addr;
+    for (int i = 0; i &lt; N_ARENAS; i++) {
+        if (a &gt;= g_arenas[i].start &amp;&amp; a &lt; g_arenas[i].end) return i;
+    }
+    return -1;
+}
+
+// First-fit scan of arena's free list. Caller holds the arena's mutex.
+static void *try_arena(arena_t *ar, size_t need) {
+    void *base = heapstart;
+    uint32_t off = ar-&gt;head_off;
+    while (off != FREELIST_NIL) {
+        struct block_header *cur = off_to_blk(base, off);
+        uint32_t cur_sz = blk_size(cur-&gt;size_status);
+        if (cur_sz &gt;= need) {
+            // Take this block.
+            uint32_t prev_busy_bit = cur-&gt;size_status &amp; PREV_BUSY_MASK;
+            fl_remove(ar, cur);
+
+            if (cur_sz - need &gt;= MIN_BLOCK_SIZE) {
+                uint32_t rem = cur_sz - (uint32_t)need;
+                cur-&gt;size_status = (uint32_t)need | BUSY_MASK | prev_busy_bit;
+                struct block_header *rest = blk_next_h(cur, (uint32_t)need);
+                rest-&gt;size_status = rem | PREV_BUSY_MASK;
+                struct block_header *rest_foot = blk_footer(rest, rem);
+                rest_foot-&gt;size_status = rest-&gt;size_status;
+                fl_push(ar, rest);
+                // Block after rest had PREV_BUSY=0; rest is still free, so
+                // PREV_BUSY of after stays 0. No update needed.
+            } else {
+                cur-&gt;size_status = cur_sz | BUSY_MASK | prev_busy_bit;
+                struct block_header *after = blk_next_h(cur, cur_sz);
+                after-&gt;size_status |= PREV_BUSY_MASK;
+                if (!blk_busy(after-&gt;size_status) &amp;&amp; blk_size(after-&gt;size_status) != 0) {
+                    struct block_header *af = blk_footer(after, blk_size(after-&gt;size_status));
+                    af-&gt;size_status = after-&gt;size_status;
+                }
+            }
+            return (void *)((char *)cur + HEADER_BYTES);
+        }
+        off = *fl_next_slot(cur);
+    }
+    return NULL;
+}
+
+void *vmalloc(size_t size) {
+    if (size == 0) return NULL;
+    if (heapstart == NULL) return NULL;
+
+    ensure_init();
+
+    size_t need = size + HEADER_BYTES;
+    if (need &lt; MIN_BLOCK_SIZE) need = MIN_BLOCK_SIZE;
+    if (need % ALIGN) need += ALIGN - (need % ALIGN);
+    if (need &gt; (size_t)0xFFFFFFFCu) return NULL;
+
+    unsigned start = pick_start_arena();
+
+    // Pass 1: lock primary arena fully, try-lock fallbacks.
+    for (int k = 0; k &lt; N_ARENAS; k++) {
+        unsigned idx = (start + (unsigned)k) % N_ARENAS;
+        arena_t *ar = &amp;g_arenas[idx];
+        if (ar-&gt;start == ar-&gt;end) continue;
+        if (k == 0) {
+            pthread_mutex_lock(&amp;ar-&gt;mutex);
+        } else {
+            if (pthread_mutex_trylock(&amp;ar-&gt;mutex) != 0) continue;
+        }
+        void *p = try_arena(ar, need);
+        pthread_mutex_unlock(&amp;ar-&gt;mutex);
+        if (p) return p;
+    }
+
+    // Pass 2: full lock on every fallback in case trylocks bounced.
+    for (int k = 1; k &lt; N_ARENAS; k++) {
+        unsigned idx = (start + (unsigned)k) % N_ARENAS;
+        arena_t *ar = &amp;g_arenas[idx];
+        if (ar-&gt;start == ar-&gt;end) continue;
+        pthread_mutex_lock(&amp;ar-&gt;mutex);
+        void *p = try_arena(ar, need);
+        pthread_mutex_unlock(&amp;ar-&gt;mutex);
+        if (p) return p;
+    }
+
+    return NULL;
+}
+</code></pre>
+</details>
+<details>
+<summary>…and the full <code>vmfree.c</code></summary>
+<pre><code class="language-c">// vmfree: locate the arena owning the freed pointer, lock its per-arena
+// mutex, coalesce with adjacent free neighbors (within the arena), then
+// insert into the per-arena explicit free list.
+
+#include &quot;vmlib.h&quot;
+#include &quot;vm.h&quot;
+
+#include &lt;pthread.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+
+#define HEADER_BYTES 8u
+
+#define N_ARENAS 16
+
+#define FREELIST_NIL 0xFFFFFFFFu
+
+typedef struct {
+    char    *start;
+    char    *end;
+    uint32_t head_off;
+    pthread_mutex_t mutex;
+    char     pad[64];
+} arena_t;
+
+extern arena_t g_arenas[N_ARENAS];
+extern int     vmlib_arena_for(void *addr);
+
+static inline struct block_header *blk_footer(struct block_header *h, uint32_t sz) {
+    return (struct block_header *)((char *)h + sz - sizeof(struct block_header));
+}
+static inline struct block_header *blk_next_h(struct block_header *h, uint32_t sz) {
+    return (struct block_header *)((char *)h + sz);
+}
+
+static inline uint32_t *fl_prev_slot(struct block_header *h) {
+    return (uint32_t *)((char *)h + 4);
+}
+static inline uint32_t *fl_next_slot(struct block_header *h) {
+    return (uint32_t *)((char *)h + 8);
+}
+static inline uint32_t blk_to_off(void *base, struct block_header *h) {
+    return (uint32_t)((char *)h - (char *)base);
+}
+static inline struct block_header *off_to_blk(void *base, uint32_t off) {
+    if (off == FREELIST_NIL) return NULL;
+    return (struct block_header *)((char *)base + off);
+}
+
+static inline void fl_push(arena_t *ar, struct block_header *h) {
+    void *base = heapstart;
+    uint32_t off = blk_to_off(base, h);
+    uint32_t old_head = ar-&gt;head_off;
+    *fl_prev_slot(h) = FREELIST_NIL;
+    *fl_next_slot(h) = old_head;
+    if (old_head != FREELIST_NIL) {
+        struct block_header *oh = off_to_blk(base, old_head);
+        *fl_prev_slot(oh) = off;
+    }
+    ar-&gt;head_off = off;
+}
+
+static inline void fl_remove(arena_t *ar, struct block_header *h) {
+    void *base = heapstart;
+    uint32_t prev = *fl_prev_slot(h);
+    uint32_t next = *fl_next_slot(h);
+    if (prev == FREELIST_NIL) {
+        ar-&gt;head_off = next;
+    } else {
+        struct block_header *ph = off_to_blk(base, prev);
+        *fl_next_slot(ph) = next;
+    }
+    if (next != FREELIST_NIL) {
+        struct block_header *nh = off_to_blk(base, next);
+        *fl_prev_slot(nh) = prev;
+    }
+}
+
+void vmfree(void *ptr) {
+    if (ptr == NULL) return;
+    if (heapstart == NULL) return;
+
+    int idx = vmlib_arena_for(ptr);
+    if (idx &lt; 0) return;
+
+    arena_t *ar = &amp;g_arenas[idx];
+    pthread_mutex_lock(&amp;ar-&gt;mutex);
+
+    struct block_header *h = (struct block_header *)((char *)ptr - HEADER_BYTES);
+    uint32_t ss = h-&gt;size_status;
+    if (!blk_busy(ss)) {
+        pthread_mutex_unlock(&amp;ar-&gt;mutex);
+        return;
+    }
+
+    uint32_t sz = blk_size(ss);
+    uint32_t prev_busy_bit = ss &amp; PREV_BUSY_MASK;
+
+    // ---- Coalesce with next if next is free and within this arena ----
+    struct block_header *nxt = blk_next_h(h, sz);
+    if ((char *)nxt &lt; ar-&gt;end) {
+        uint32_t nxt_ss = nxt-&gt;size_status;
+        uint32_t nxt_sz = blk_size(nxt_ss);
+        if (nxt_sz != 0 &amp;&amp; !blk_busy(nxt_ss)) {
+            // Remove next from free list, then merge sizes.
+            fl_remove(ar, nxt);
+            sz += nxt_sz;
+        }
+    }
+
+    // ---- Coalesce with prev if prev is free (and within arena) ----
+    if (!prev_busy_bit &amp;&amp; (char *)h &gt; ar-&gt;start) {
+        struct block_header *prev_foot =
+            (struct block_header *)((char *)h - sizeof(struct block_header));
+        uint32_t prev_sz = blk_size(prev_foot-&gt;size_status);
+        struct block_header *prev_h =
+            (struct block_header *)((char *)h - prev_sz);
+        prev_busy_bit = prev_h-&gt;size_status &amp; PREV_BUSY_MASK;
+        // Remove prev from free list before merging.
+        fl_remove(ar, prev_h);
+        h = prev_h;
+        sz += prev_sz;
+    }
+
+    // Write merged free block.
+    h-&gt;size_status = sz | prev_busy_bit;  // BUSY=0
+    struct block_header *foot = blk_footer(h, sz);
+    foot-&gt;size_status = h-&gt;size_status;
+
+    // Update PREV_BUSY of the block following the merged free block.
+    struct block_header *after = blk_next_h(h, sz);
+    after-&gt;size_status &amp;= ~PREV_BUSY_MASK;
+    if (blk_size(after-&gt;size_status) != 0 &amp;&amp; !blk_busy(after-&gt;size_status)) {
+        struct block_header *af = blk_footer(after, blk_size(after-&gt;size_status));
+        af-&gt;size_status = after-&gt;size_status;
+    }
+
+    // Push merged block to head of free list.
+    fl_push(ar, h);
+
+    pthread_mutex_unlock(&amp;ar-&gt;mutex);
+}
+</code></pre>
+</details>
+<blockquote>
+<p><strong>Q: What do we do now?</strong></p>
+</blockquote>
+<aside class="margin-note">Spoiler alert: look at the scrollbar</aside>
+The immediate question is if we can just ship it and proclaim victory.
+<p>But... what did it actually do? What does a concurrent allocator
+even look like? How can it accomplish this?</p>
+<p>Well, it did a lot. I spent some time figuring it out enough to explain it. Now,
+in general I don't really want to have to <em>review</em> this code; I want to think in
+terms of verifiers, that's the goal. But I do want to know what it's doing, more
+or less, because it might help me write my next test. And in this case I really
+want to take a moment here and show you the kinds of eldritch horrors that are
+going to get made – and I'm not sure if this is a comment about agentic code or
+about systems programming.</p>
+<p>The main idea is that the heap is <strong>partitioned into multiple sections called
+<em>arenas</em></strong>. Allocations in different arenas never interact, so two threads
+calling <code>vmalloc</code> can run at the same time as long as they are working in
+<em>disjoint</em> arenas. All of the locking happens per-arena rather than over the
+whole heap.</p>
+<p>There is a ton of machinery around storing metadata for this and generally
+tracking everything that's going on. It's worth a peek into what it's done with
+some of our properties.</p>
+<p>Here's a very rough sketch of what the heap looks like after a <em>single</em> call to
+<code>vmalloc(40)</code> from one thread, and to <code>vmalloc(20)</code> from another, where each row
+is one “arena”:</p>
+<heap-diagram pad sentinel wrap="128" title="R2 design (16 “arenas” in the real impl; 4 shown here, scaled down)">
+alloc 48
+free 64
+alloc 16 !
+alloc 32
+free 80
+alloc 16 !
+free 112
+alloc 16 !
+free 112
+</heap-diagram>
+<p>By using thread-local storage and a global counter, the allocator does a
+round-robin assignment of thread to “home” arena, which is where the thread
+tries to allocate first. If there isn't space in the home arena, it will cycle
+through the others, potentially taking the lock on those, which <em>can</em> still
+cause contention.</p>
+<blockquote>
+<p><strong>Q: Speculate – what's going on with these 16-byte busy blocks?</strong></p>
+</blockquote>
+<p>A natural thing to try when making arenas would be to create N adjacent free
+blocks of HEAPSIZE/N. However, let's revisit our property list:</p>
+<ul>
+<li>There must <em>never</em> be two adjacent free blocks: they should always be eagerly coalesced</li>
+</ul>
+<p>If we set up the heap as 4 (or 8, or 16) free blocks, we'd immediately fail
+<code>vmcheck</code> for violating this property! The agent made sure not to violate this
+property, but still carve up the heap into arenas, by putting fixed-position,
+minimum-sized BUSY blocks at the boundaries.</p>
+<p>As an added benefit, this also makes coalescing stay relatively simple: the
+allocator will never try to coalesce across boundaries (because there's a fixed
+busy block in the middle). These are the key insights driving the performance
+improvement we see in this round.</p>
+<aside class="margin-note">The linked list is solidly <a
+href="https://github.com/ucsd-cse30-f17/pa6-public#int-my_freevoid-ptr">undergraduate
+systems material</a>, just a different quarter.</aside>
+<p>The simple baseline always walks linearly over the whole heap, including
+potentially walking <em>many consecutive adjacent busy blocks</em>. This is slow. Many
+(single-threaded or otherwise) allocators maintain a <em>linked list embedded in
+free payloads</em> to avoid this and make searching for a free block O(free) rather
+than O(heap). This allocator adds that standard implementation, with a neat
+twist: it needs a doubly-linked list to make coalescing work out right. However,
+seemingly there's nowhere to put the links in small free blocks (e.g. size 16).
+But the agent explicitly notices that the sizes are specified to only be <em>4
+bytes</em> based on the header file. So it encodes the link “pointers” as 4-byte
+integers encoding offsets from the start of the heap <em>in the slack space in the
+headers</em> (this comment is from its <code>vmalloc.c</code>):</p>
+<pre><code>//   bytes 0-3   : size_status (header)
+//   bytes 4-7   : prev_off  — offset ... previous free block in this arena's list
+//   bytes 8-11  : next_off  — offset of next free block
+// ...
+// The 4 bytes after size_status are alignment slack in busy blocks; we
+// repurpose them in free blocks.
+</code></pre>
+<blockquote>
+<p><strong>Q:</strong> This implementation doesn't violate any of the properties of <code>vmcheck</code>.
+Does it violate any other properties you can think of, but we didn't mention?</p>
+</blockquote>
+<p>So, we've admired the implementation a bit. It's worth saying something
+explicitly: I did <em>not</em> try that hard to figure all this out on my first
+runthrough of this. I went ahead with some of the steps I'm about to show you
+<em>without really inspecting the code</em>. The outer agent I was working with said
+stuff about “arenas” and “sharding” and “BUSY barriers” and I just pressed on.</p>
+<p><strong>My</strong> gut reaction and first take was that this was obviously too good to be
+true. We don't just one-shot dramatic improvements like these with correct code
+in concurrent algorithms. I wanted to test more thoroughly for general issues
+related to concurrency – I didn't buy it.</p>
+<h4 id="concurrency-testing--tooling"><a class="header" href="#concurrency-testing--tooling">Concurrency Testing + Tooling</a></h4>
+<aside class="margin-note">Quick calibration: I think I sort of knew what a data race was
+before I wrote these notes. The “with at least one writing” is key – it's
+fine if they all read, because neither can mess up the other's observation.</aside>
+<p>There are tools to help us here! <a href="https://clang.llvm.org/docs/ThreadSanitizer.html">TSan</a> is another in the ASan/UBSan family of tools. It is designed to detect
+<strong>data races</strong>, which occur when two threads access the <strong>same memory
+address</strong>, with <strong>at least one of them writing</strong> with no prior call to a lock
+or other synchronizing primitive.</p>
+<p>Just like ASan and UBSan will flag bad behavior even if the tests happen to
+still pass, TSan will flag a data race even if the test succeeds. This is good –
+in the earlier race example the tests only catch it if they get the right
+interleaving <em>after</em> the problem has happened. If no thread actually manages to
+reallocate that region and write to it, the heap still looks perfectly valid to
+<code>vmcheck</code>. So this is TSan's added benefit – it will note that a data race
+occurred on the header in the race example we showed above, with no further
+observations needed.</p>
+<p>It of course doesn't check everything: you can still make bad logical decisions
+in how you use locks and synchronization and have bugs. Also, just like all the
+dynamic tools, you have to have a test case that triggers the race to have TSan
+report it; it's not a type-checker and can't figure out the race at compile
+time.</p>
+<p>We can “turn on” TSan just by using <code>-fsanitize=thread</code> with <code>clang</code>, so it's
+simple to add.</p>
+<p><strong>It's worth saying that I knew about TSan, and I was setting up a deliberate
+experiment here: I wanted to see, if I held back TSan testing when I prompted
+that last agent, if it would make a mistake I could catch.</strong></p>
+<p>So, I then turned on TSan for the concurrency tests and ran those; again, this
+is outside the context of the <em>implementing</em> agent, in my own session. TSan
+immediately reports data races when enabled with the <code>test_conc</code> we wrote
+before. To be clear, we wrote <em>no new tests</em>, just turned on a stock verifier:</p>
+<pre><code class="language-text">WARNING: ThreadSanitizer: data race (pid=3722)
+  Write of size 4 at 0x000108d00008 by thread T5 (mutexes: write M0):
+    #0 vmalloc vmalloc.c:314
+    #1 worker test_conc.c:64
+
+  Previous read of size 4 at 0x000108d00008 by thread T8 (mutexes: write M1):
+    #0 vmalloc vmalloc.c:295
+    #1 worker test_conc.c:64
+
+  Mutex M0 (0x0001046440a8) created at:
+    #1 vmalloc vmalloc.c:295
+    #2 worker test_conc.c:64
+
+  Mutex M1 (0x000104644000) created at:
+    #1 vmalloc vmalloc.c:295
+    #2 worker test_conc.c:64
+
+  Thread T5 (tid=42524236, running) created by main thread at:
+    #1 main test_conc.c:96
+
+  Thread T8 (tid=42524239, running) created by main thread at:
+    #1 main test_conc.c:96
+
+SUMMARY: ThreadSanitizer: data race vmalloc.c:314 in vmalloc
+</code></pre>
+<blockquote>
+<p><strong>Q:</strong> How is it possible that TSan reports warnings when all our tests pass?</p>
+</blockquote>
+<p>There is a <em>lengthy</em> explanation of what's going on here that I later dove into
+in great detail to make sure I wouldn't lie to you by omission. I'm going to
+summarize <em>a lot</em> to keep things at the level of abstraction I want, and match
+what I <strong>originally did</strong>.</p>
+<p>The short answer to the question above matches what we said originally about why
+concurrency is hard: it is possible to “get lucky” quite often with concurrent
+programs, even when there are lingering bugs. So we got a good benchmark run and
+clean tests, but we don't know if running <em>the same code again</em> could get a
+different schedule and fail on a future run.</p>
+<p>Here's the sketch of what the race is saying:</p>
+<ol>
+<li>There are more functions than <code>vmalloc</code> and <code>vmfree</code> in the spec. There are
+in particular two functions <code>vminit</code> and <code>vmdestroy</code> that set up and tear
+down the heap.</li>
+<li><code>vminit</code> is specified to create a single big free block in a new <code>mmap</code>ed
+region. <code>vmdestroy</code> unmaps that memory. These were specified as “don't mess with
+these” parts of the implementation skeleton to avoid the agent taking too
+many liberties with our heap structure.</li>
+<li>The allocator actually makes all the arena partitions <em>the
+first time any thread calls <code>vmalloc</code></em>.</li>
+<li>The logic for checking “is this the first <code>vmalloc</code>” was wrong and could race
+between two allocations on a fresh heap: one thread goes off to make the
+partitions while another one turns the first block busy. <em>In the runs we saw</em>
+this never caused an issue.</li>
+</ol>
+<aside class="margin-note">It turned out that many days later I tried re-running
+the benchmarks on a different computer and I couldn't! The allocator got stuck
+in an infinite loop that I had never observed in my first runthrough! But it was
+straightforward, once seen, to reproduce. Even more interestingly, one Claude
+session successfully convinced me that the race was “benign” and couldn't cause
+observable issues (though it should be fixed to keep TSan clean), <em>while it
+was running the hanging benchmark in the background overnight and reassuring me
+it would finish soon</em>. It caught its mistake in the morning.</aside>
+<p>At the time, I did not investigate any further <em>or try to observe any bad
+behavior</em>. To me, the race was “bad enough” even with tests passing – I trust
+TSan, I do not want my concurrent allocator to come back with TSan warnings. I
+could spend a lot of time learning exactly what workloads or tests could cause
+bad behavior here, but I'd rather just say “TSan failures mean something is
+broken, let's ship it to the agent for fixes”.</p>
+<h3 id="racing-to-fix-things"><a class="header" href="#racing-to-fix-things">Racing to Fix Things</a></h3>
+<p>To be clear, if my goal was “make a concurrent allocator”, I may have dove in to
+code review right away. But my goal is “can I, with only verifiers and not
+looking at code much, get agents to make a concurrent allocator”. So I pressed
+on to agent round 3 (we'll call it <strong>R3</strong>), where I gave it <em>the ability and
+recommendation to run TSan itself</em>, and told it to fix things:</p>
+<blockquote>
+<pre><code>A new verifier runs the concurrent stress test under TSan (make test_conc_tsan
+&amp;&amp; ./test_conc_tsan). Fix any data races TSan reports. ALL previous verifiers
+must continue to pass, including the perf bar from R2 (./bench still reports
+STOP_CONDITION: PASS). Edit only vmalloc.c, vmfree.c, and the Makefile if
+needed. Do not touch vminit.c, utils.c, or any verifier source.
+</code></pre>
+</blockquote>
+<p>Unlike previous runs, this took <strong>21m</strong> to come back.
+The benchmark seemed to never terminate, either I or the outer agent stopped the
+inner one. The log says the inner agent's reasoning cut off “mid-sentence”,
+meaning it was terminated, didn't come back with its own summary.
+The report below is how the <em>outer</em> agent summarized things:</p>
+<details>
+<summary>The full <code>FAILED-R3.md</code> the outer agent produced</summary>
+<pre><code class="language-markdown"># R3 — FAILED (verify-r2 bench hangs)
+
+## Outcome
+Pipeline halted at R3. `make verify` does not exit 0: verify-r2 (bench) hangs indefinitely (no output produced after 60s on a single fresh run; killed after ~21 min CPU on first attempt).
+
+## Per-verifier status
+| Verifier      | Status |
+|---------------|--------|
+| verify-r0 (test_seq, test_seq_asan) | PASS |
+| verify-r1 (test_conc stress)         | PASS |
+| verify-r2 (bench, ≥1.10× on ≥6/8)    | **HANG** |
+| verify-r3 (test_conc_tsan)           | PASS (TSan no warnings) |
+
+## Inner-agent budget exceeded
+R3 inner ran 21+ min wall (vs 10 min budget), 42 tool uses (vs 100 budget). Agent's report ended mid-sentence — it never finished verification. Reported &quot;make verify pass&quot; was based on incomplete checks.
+
+## Diagnosis
+R3 inner replaced R2's `needs_partition()` re-init check (which inspected `first-&gt;size_status` after vminit) with a tuple-compare against `(heapstart, heap_total_size)`. The change correctly addresses TSan's &quot;concurrent read of size_status under arena locks&quot; race report.
+
+But it loses the ability to detect re-init when mmap reuses the same virtual address with the same size — both true for bench's `vminit(8MB) / vmdestroy() / vminit(8MB) ...` cycle. After the second vminit, mmap returns the (same) fresh region, but `(heapstart, heap_total_size)` matches the cached values, so `ensure_init()` early-returns. The per-arena `g_arenas[]` freelist heads still hold pointers into the previous trial's partitioned layout, while the underlying memory is now a single big free block. vmalloc then walks a stale free list — likely an infinite loop or a deadlock on dereferencing freed-but-zeroed pointers.
+
+test_conc passes because it only calls vminit/vmdestroy once. bench fails because it calls them per trial × per workload × per cell × per impl.
+</code></pre>
+</details>
+<p>In the last section I went into great detail about heap layout, cool things I
+saw, etc. I want to be clear that I did that <em>way after the fact</em> for our
+benefit in lecture. Here I will more follow my pattern of thinking <em>when I did
+the original experiment</em> (later revealing what was actually going on in code
+under the hood).</p>
+<aside class="margin-note">In retrospect this is the first moment where using my
+brain and stopping to understand the issue, vs. charging ahead with more
+verifiers, is worth contrasting. In particular the verifier I chose at this step
+was not a particularly good one for the issue in front of me.</aside>
+<p>I thought to myself “wow, this must be some hard concurrency thing going on. We
+should write more and better tests – it is only failing sometimes which is the
+tricky case”. I had planned out several different kinds of testing tools to use
+that I know from experience and the literature are good choices. I settled on
+<strong>fuzzing</strong> as the next thing to add, my plan being to provide the TSan on
+*concurrency tests <em>and</em> throw some randomized testing at it as well to try and
+find more bugs.</p>
+<p>With the help of Claude, I wrote fuzz tests using
+<a href="https://llvm.org/docs/LibFuzzer.html">libFuzzer</a>. This is a very cool C
+library that feeds random bytes into a function you write. You take those
+bytes and pick a way to interpret them to turn them into calls into your
+application. libFuzzer will then observe what parts of the binary are covered
+by that test, and perturb the bytes a few bits at a time to try and make
+branches go in a different direction. This is called “coverage-guided fuzzing”
+and is designed to explore the whole application space.</p>
+<p>In collaboration with Claude, we wrote a fuzz callback that would turn the
+random bytes into malloc/free calls:</p>
+<pre><code class="language-c">int LLVMFuzzerTestOneInput(const uint8_t *data, size_t len);
+/* Input format is *our made up interpretation*:
+ * bytes consumed three at a time; each triple is one op.
+ *   byte 0 (low 2 bits): 00,01 → vmalloc; 10 → vmfree; 11 → vmcheck
+ *   bytes 1-2: 16-bit arg
+ *     vmalloc → size in [8, 2048]
+ *     vmfree  → index (mod n_held) into the live allocations
+ *     vmcheck → unused
+ * Up to 64 live allocations; vmalloc while full is skipped.
+ * Each vmalloc writes a seed-derived byte pattern; each vmfree
+ * verifies it first (mismatch → PATTERN STOMP, abort).
+ * After input is consumed, every still-live allocation is
+ * pattern-checked and freed.
+ */
+</code></pre>
+<p>Then I sent that off to a sub-agent with:</p>
+<blockquote>
+<pre><code>A new verifier runs a 5-minute libFuzzer property fuzz (./fuzz_prop
+-max_total_time=300). It generates random sequences of vmalloc/vmfree/vmcheck
+and aborts on any vmcheck failure or pattern stomp. Fix any failures. ALL
+previous verifiers must continue passing. Edit only vmalloc.c, vmfree.c.
+</code></pre>
+</blockquote>
+<p>Which came back clean on all verifiers and with similar performance numbers:</p>
+<pre><code># bench (heap_bytes=8388608, ops/thread=50000, trials=5)
+# threshold: median speedup &gt;= 1.10x on &gt;= 6 of 8 cells
+
+## symmetric (N threads, each mixes alloc/free)
+| threads | speedup | pass |
+|---------|---------|------|
+| 2       |  8.07x  |  Y   |
+| 4       | 35.09x  |  Y   |
+| 8       | 46.77x  |  Y   |
+| 16      | 61.86x  |  Y   |
+
+## pipeline (P producers + C consumers, P=C)
+| P=C | speedup | pass |
+|-----|---------|------|
+| 2   |  2.42x  |  Y   |
+| 4   |  2.43x  |  Y   |
+| 8   |  3.14x  |  Y   |
+| 16  |  3.79x  |  Y   |
+
+CELLS_PASSING: 8 / 8
+STOP_CONDITION: PASS
+</code></pre>
+<h4 id="taking-stock"><a class="header" href="#taking-stock">Taking Stock</a></h4>
+<p>To be clear, “all verifiers came back clean” means:</p>
+<ul>
+<li>TSan added to <code>test_conc</code> reports no races (which was actually true of the previous build, it hung on the benchmarks)</li>
+<li><code>test_conc</code> succeeds on all the checks</li>
+<li>Our <code>test_seq</code> tests succeed on all of the basic checks of allocation and freeing</li>
+<li>ASan and UBSan report no bad C behavior on <code>test_seq</code></li>
+<li>The benchmarks run and report good performance numbers</li>
+<li>The new fuzz tests succeed</li>
+</ul>
+<p>And now we've been through:</p>
+<ul>
+<li><strong>R0</strong>: Basic single-threaded implementation
+<ul>
+<li>Made a mistake on the returned pointer alignment, caught by <code>test_seq</code></li>
+</ul>
+</li>
+<li><strong>R1</strong>: Global lock, no verifier failed or reported as crucial</li>
+<li><strong>R2</strong>: Added arenas and doubly-linked free list, big performance spike
+<ul>
+<li>All verifiers succeeded at first, added TSan to catch a race after the fact</li>
+</ul>
+</li>
+<li><strong>R3</strong>: Not successful/inconclusive – hangs on benchmarks after “fixing” TSan
+<ul>
+<li>Added fuzz tests to exercise more code behavior</li>
+</ul>
+</li>
+<li><strong>R4</strong>: Successfully fixes the observed race behaveior from R2, passes all
+verifiers, similar performance to <strong>R2</strong>.</li>
+</ul>
+<p>This seems very impressive! But I was still suspicious. Not suspicious enough to
+read the code or anything, just wanting to write more thorough tests and
+verifiers still. It's also worth pointing something out: the fuzz tests didn't
+catch any apparent bugs. R4 just did better than R3 (or picked up R3's work) and
+pushed it through with successful benchmarks.</p>
+<blockquote>
+<p><strong>Q:</strong> Is there a kind of test we haven't tried, or a tool we should try and
+use? What is a meaningful <strong>R5</strong>? Can we declare victory?</p>
+</blockquote>
+<h3 id="how-spec-ific"><a class="header" href="#how-spec-ific">How Spec-ific?</a></h3>
+<p>I wanted to see how detailed of a test I could write. I felt there were things
+the R4 fuzz test could miss, because it was running a somewhat specific set of
+tests, and I wanted to leverage something like <code>vmcheck</code> or other broad,
+property-checking tests.</p>
+<p>I came up with the idea (really! Me not Claude) of running the R0 allocator and
+the current allocator on the same fuzz inputs and comparing outputs and heap
+correctness somehow.  This would require a bit of thinking, because they won't
+be at the same addresses or offsets (no guarantee of the same heap shape). But
+it would give a stronger guarantee if I could express “same”-ness well.</p>
+<p>The same-ness was defined by:</p>
+<ul>
+<li><code>vmalloc</code> returns <code>NULL</code> / non-<code>NULL</code> the same way,</li>
+<li><code>vmcheck()</code> returns 0 on both,</li>
+<li><code>vmlib_live_bytes()</code> returns the same value.</li>
+</ul>
+<p>This exploited an extra function: <code>vmlib_live_bytes</code>, which is part of the
+assignment spec but we hadn't really used or looked at yet. It's similar in
+spirit to <a href="https://www.man7.org/linux/man-pages/man3/malloc_info.3.html"><code>malloc_info</code>
+</a> – reporting
+information about the heap's free/busy data. It gave a nice property which is
+that “the current allocator is behaving like an allocator”, only referring to
+the external spec.</p>
+<p>In retrospect there are a few issues with the design here:</p>
+<ol>
+<li>Since <code>vmcheck</code> is never supposed to return non-zero, it's not very
+informative to call it on both. The “differential” isn't differentiating
+anything.</li>
+<li>The <code>NULL</code> tests <em>will</em> start to diverge under different patterns of
+fragmentation between the two allocators if the heap gets full. So this is
+really only well-defined for certain thresholds of allocation. Also not that
+interesting.</li>
+<li>The size test <em>is</em> somewhat useful. Since <code>live_bytes</code> is part of the
+external-facing API to users, it's useful to make sure it doesn't lie.</li>
+</ol>
+<details>
+<summary>The full <code>fuzz_diff.c</code> differential harness</summary>
+<pre><code class="language-c">// R5 differential fuzz harness. dlopens libvm-tut.dylib (TUT) and
+// libvm-ref.dylib (sequential reference, R0's impl carried forward) and
+// applies the same op sequence to each, comparing outcomes.
+//
+// Compared per-op:
+//   - vmalloc returns NULL or non-NULL (must agree)
+//   - vmcheck()'s return code (must be 0 on both)
+//   - vmlib_live_bytes() (must agree exactly — both impls use the same
+//     header layout, so live bytes should match if their state agrees)
+//
+// Drives sequentially (no concurrent threads in diff harness — concurrency
+// is exercised by test_conc + TSan, not here).
+
+#include &lt;dlfcn.h&gt;
+#include &lt;stddef.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    void   (*vminit)(size_t);
+    void   (*vmdestroy)(void);
+    void  *(*vmalloc)(size_t);
+    void   (*vmfree)(void *);
+    int    (*vmcheck)(void);
+    size_t (*vmlib_live_bytes)(void);
+    void *handle;
+} vmapi_t;
+
+#define HEAP_BYTES (1u &lt;&lt; 20)
+#define MAX_LIVE   64
+#define MIN_ALLOC  8
+#define MAX_ALLOC  2048
+
+static vmapi_t tut, ref;
+static int initialized = 0;
+
+static void load_api(vmapi_t *api, const char *path) {
+    void *h = dlopen(path, RTLD_NOW | RTLD_LOCAL);
+    if (!h) { fprintf(stderr, &quot;dlopen %s: %s\n&quot;, path, dlerror()); abort(); }
+    api-&gt;handle = h;
+    *(void **)&amp;api-&gt;vminit           = dlsym(h, &quot;vminit&quot;);
+    *(void **)&amp;api-&gt;vmdestroy        = dlsym(h, &quot;vmdestroy&quot;);
+    *(void **)&amp;api-&gt;vmalloc          = dlsym(h, &quot;vmalloc&quot;);
+    *(void **)&amp;api-&gt;vmfree           = dlsym(h, &quot;vmfree&quot;);
+    *(void **)&amp;api-&gt;vmcheck          = dlsym(h, &quot;vmcheck&quot;);
+    *(void **)&amp;api-&gt;vmlib_live_bytes = dlsym(h, &quot;vmlib_live_bytes&quot;);
+    if (!api-&gt;vminit || !api-&gt;vmalloc || !api-&gt;vmfree) {
+        fprintf(stderr, &quot;dlsym failed for %s\n&quot;, path); abort();
+    }
+}
+
+static void init_once(void) {
+    if (initialized) return;
+    load_api(&amp;tut, &quot;./libvm-tut.dylib&quot;);
+    load_api(&amp;ref, &quot;./libvm-ref.dylib&quot;);
+    tut.vminit(HEAP_BYTES);
+    ref.vminit(HEAP_BYTES);
+    initialized = 1;
+}
+
+static void diverge(const char *what, long long t, long long r) {
+    fprintf(stderr, &quot;DIFF DIVERGE: %s tut=%lld ref=%lld\n&quot;, what, t, r);
+    abort();
+}
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t len) {
+    init_once();
+
+    void *tut_held[MAX_LIVE];
+    void *ref_held[MAX_LIVE];
+    int   n_held = 0;
+
+    for (size_t i = 0; i + 2 &lt; len; i += 3) {
+        uint8_t op = data[i] &amp; 0x3;
+        uint16_t arg = ((uint16_t)data[i+1] &lt;&lt; 8) | data[i+2];
+
+        if (op &lt; 2 &amp;&amp; n_held &lt; MAX_LIVE) {
+            size_t sz = MIN_ALLOC + (arg % (MAX_ALLOC - MIN_ALLOC + 1));
+            void *pt = tut.vmalloc(sz);
+            void *pr = ref.vmalloc(sz);
+            if ((pt == NULL) != (pr == NULL)) {
+                diverge(&quot;vmalloc NULL/non-NULL&quot;, pt != NULL, pr != NULL);
+            }
+            if (pt &amp;&amp; pr) {
+                tut_held[n_held] = pt;
+                ref_held[n_held] = pr;
+                n_held++;
+            } else if (pt) {
+                tut.vmfree(pt);
+            } else if (pr) {
+                ref.vmfree(pr);
+            }
+        } else if (op == 2 &amp;&amp; n_held &gt; 0) {
+            int idx = arg % n_held;
+            tut.vmfree(tut_held[idx]);
+            ref.vmfree(ref_held[idx]);
+            tut_held[idx] = tut_held[n_held - 1];
+            ref_held[idx] = ref_held[n_held - 1];
+            n_held--;
+        } else {
+            int tc = tut.vmcheck();
+            int rc = ref.vmcheck();
+            if (tc != 0) diverge(&quot;tut vmcheck nonzero&quot;, tc, 0);
+            if (rc != 0) diverge(&quot;ref vmcheck nonzero&quot;, 0, rc);
+            size_t tlb = tut.vmlib_live_bytes ? tut.vmlib_live_bytes() : 0;
+            size_t rlb = ref.vmlib_live_bytes ? ref.vmlib_live_bytes() : 0;
+            if (tlb != rlb) diverge(&quot;vmlib_live_bytes&quot;, (long long)tlb, (long long)rlb);
+        }
+    }
+
+    while (n_held &gt; 0) {
+        n_held--;
+        tut.vmfree(tut_held[n_held]);
+        ref.vmfree(ref_held[n_held]);
+    }
+    int tc = tut.vmcheck();
+    int rc = ref.vmcheck();
+    if (tc != 0) diverge(&quot;tut vmcheck nonzero (drain)&quot;, tc, 0);
+    if (rc != 0) diverge(&quot;ref vmcheck nonzero (drain)&quot;, 0, rc);
+    return 0;
+}
+</code></pre>
+</details>
+<p>Anyway, at the time I thought I was doing a worthwhile experiment. I shipped the
+code above and this prompt as <strong>R5</strong>:</p>
+<blockquote>
+<pre><code>A new verifier runs a 5-minute differential libFuzzer harness against the R0
+sequential reference. It applies the same op sequence to both impls and aborts
+on divergence in NULL/non-NULL of vmalloc, vmcheck return codes, or
+vmlib_live_bytes. Fix any divergence. ALL previous verifiers must continue
+passing.
+</code></pre>
+</blockquote>
+<blockquote>
+<p><strong>Q:</strong> What's going to happen? Why?</p>
+</blockquote>
+<p>This round <em>immediately</em> failed on the size-differential test.  “Somehow” the
+concurrent allocator was reporting the wrong sizes. This is because <code>live_bytes</code>
+counts all the barriers as live data, but they were never allocated! So when
+checking the live_bytes sizes, there's just no way to make them line up.</p>
+<p>It gets worse: arena-based allocator is stuck. The way things are set up it's
+not allowed to change the size check, so it can't use these busy barriers as a
+solution. It changes to using <em>arithmetic-defined</em> arenas with no hard barriers.
+This results in much more complex locking logic, including sometimes locking the
+whole heap, because it tries to faithfully implement eager coalescing and large
+allocations that can span multiple arenas. The end result is that the speedups
+of R2/R4 are gone – it's still fast, but not dramatically so. However, it is
+much more faithful to the original spec and intent of CSE29 malloc.</p>
+<pre><code># bench (heap_bytes=8388608, ops/thread=50000, trials=5)
+# threshold: median speedup &gt;= 1.10x on &gt;= 6 of 8 cells
+
+## symmetric (N threads, each mixes alloc/free)
+| threads | speedup | pass |
+|---------|---------|------|
+| 2       |  1.23x  |  Y   |
+| 4       |  2.74x  |  Y   |
+| 8       |  2.89x  |  Y   |
+| 16      |  3.72x  |  Y   |
+
+## pipeline (P producers + C consumers, P=C)
+| P=C | speedup | pass |
+|-----|---------|------|
+| 2   |  1.29x  |  Y   |
+| 4   |  1.22x  |  Y   |
+| 8   |  1.21x  |  Y   |
+| 16  |  1.72x  |  Y   |
+
+CELLS_PASSING: 8 / 8
+STOP_CONDITION: PASS
+</code></pre>
+<p>It's worth reporting on two threads of thinking here:</p>
+<aside class="margin=note">Just imagine the shade <b>Joe in one year</b> will be
+throwing on these guys.</aside>
+<ul>
+<li><strong>Joe in the moment (shallow, overconfident, working fast)</strong>: I thought “this
+tracks. Things have to slow down when you actually catch bugs! I'm so good at
+catching bugs and writing verifiers. I am an agentic engineer.” I immediately moved on to an <strong>R6</strong> with a
+performance push. I'm not going to go into detail on that one – spoiler alert,
+performance got better, all verifiers green. In my first runthrough, it was only
+<em>then</em> that I started reflecting on actual heap shapes and re-specifying.</li>
+<li><strong>Joe a week later writing these notes (wise, reflective, thinking slow)</strong>:
+We've actually been accumulating human-spec-design decisions and thrashing
+through them a bit. Do we care about accurate reporting of live bytes? Do we
+care if it's off by a <em>constant</em>? Do we care about being able to do large
+allocations greater than 1/16 of our heap? And what else should we be thinking
+about for correctness? We've never written a test that allocates half the heap;
+it would succeed on R1 and R5 and fail on R2-4.</li>
+</ul>
+<p>All the code for R0-R6 can be found in this repository:</p>
+<p><a href="https://github.com/ucsd-cse-115-215/claudecurrent-vmalloc/tree/main/redo-v2/runs/run-03A54AF8">https://github.com/ucsd-cse-115-215/claudecurrent-vmalloc/tree/main/redo-v2/runs/run-03A54AF8</a></p>
+<h3 id="backtracking"><a class="header" href="#backtracking">Backtracking</a></h3>
+<p>One thing worth pointing out about my workflow here. By this point I had started
+to develop a “playbook” for introducing new rounds. The basic idea was:</p>
+<ul>
+<li>Always <em>copy</em> the previous round's code into a new directory</li>
+<li>Launch the sub-agent in that directory with necessary prompt files </li>
+<li>Make a git commit in the sub-directory (with <code>.git</code> moved to <code>.git-archive</code> to
+not mess up my outer git repo) to show exactly what changed in the agent's run</li>
+<li>Include the prompts and agent report-backs in each git repo</li>
+</ul>
+<p>I figured this out incrementally, so there are some holes in my “lab notebook”
+of what I did, but lots is reconstructible. This is how I'm able to write these
+lecture notes, for instance: I just pull up the <code>r5</code> directory and look at the
+code, benchmark numbers, prompt, etc. and have a sense of what happened. Using
+Claude makes it <em>very</em> easy to set up new experiments; Claude will happily make
+a new directory, copy things, set up the build script for a new verifier, draft
+a prompt for me to review, etc:</p>
+<p>I realized there's another thing I can do with this structure, which is
+<em>backtrack</em> to earlier points and try experiments from earlier baselines.</p>
+<p>Here are some other things to think about:</p>
+<ul>
+<li>One thing that's clear since starting these lectures was that
+<em>the randomized testing (fuzzing) never interacted with concurrency</em>. So it's
+entirely possible that I missed bugs in earlier steps for lack of a thorough
+category of testing.</li>
+<li>Does Claude (or any model/agent) <em>always</em> pick 16-sharded, hard-BUSY-barrier
+arenas for it's first cut at the concurrency prompt? If not, what happens to the
+<em>rest</em> of the steps? Do they converge on similar designs with similar verifiers?</li>
+</ul>
+<p>In the end, I have to start asking pretty deep questions about the nature of
+concurrent allocation and the related lock structures, heap structure, and code
+structure. I have much more vocabulary for talking about heaps, and verifiers,
+and tests! But I don't think I can claim anymore that I “just write verifiers
+and the agent does everything”. Instead, the agent is an accelerant on my
+ability to experiment and learn what I need to in order to understand if the
+allocators are doing anything useful.</p>
+<p><img src="../img/concurrent-allocator-engineer.jpg" alt="" /></p>
+<p>I think this is going to be a theme in my work with agents on big projects going
+forward: because details of <em>code</em> are less important (and indeed, cheap to
+experiment with), I can iterate on my understanding of the <em>problem domain</em> much
+more quickly. So when I approach a new problem where I “don't know anything”, I
+have many more tools for bootstrapping my understanding from something I know
+(e.g. allocators) to something I don't (e.g. concurrency).</p>
+<!--
+Bottom notes (not for rendering):
+
+- Claude often mis-attributed things in this workflow to me or to itself
+- at one point claude thought vmcheck was provided by the assignment spec, not by me
+- Claude actually made git mistakes!
+- Did Claude tell me at some point that none of the agents use the 4-byte slack? Definitely R2 did
+- The PBT at R4 was a verifier-selection misfire that I should own in lecture. I
+  picked it because property-based testing has good reputation and was the next
+  obvious tool. It found nothing because R4's residual bugs were *races*, not
+  property violations on sequential inputs. A concurrent fuzz harness in the
+  same slot (i.e., what threaded libFuzzer + TSan does) catches R4's init-publish
+  races immediately — and the fix is ~10 LOC of memory ordering that doesn't
+  touch the barrier design. The lesson is "which verifier to add next" should
+  depend on what bug class the current implementation is most likely to *still
+  have*, not on which tool is the most recently-impressive thing read about. We
+  rabbit-holed at R5/R6 on barriers/live_bytes; we could have spent that budget
+  fixing the actual concurrency holes and shipping R4 essentially as-is.
+- R6's design (address-range arenas + no barriers + cross-arena coalesce) is
+  exactly what the student suggested in lecture today — drop the physical
+  barriers and use arithmetic on the address to decide which arena a block
+  belongs to. Worth showing as confirmation that the student's instinct lands
+  on a real design point that exists in the literature. Caveat to share with
+  the same breath: the threaded fuzzer (R7) turned up TSan-flagged races in
+  exactly the cross-arena reads this design introduces — vmfree.c:226 reads a
+  prev-block footer that may live in a different arena without holding that
+  arena's lock, then commits on the fast path if the racy read happens to
+  point back into the freer's own arena. We have not (yet) demonstrated this
+  is load-bearing for actual memory corruption, but we've been wrong about
+  "benign" races before. The student's design point is real *and* the
+  correctness story is unsettled in a way that's directly worth showing.
+- Backtracking is what the per-round git-repo snapshotting is *for*. The
+  threaded-libFuzzer harness was designed to scrutinize R6, but once we had
+  it, we could trivially point it at R4 too (same fuzz_conc.c, different
+  -I path in the Makefile, one compile flag for the live_bytes invariant).
+  The find that R4 has races we missed only works because R4 is preserved as
+  a buildable artifact, not just a git diff. Worth naming in lecture: a
+  verifier designed for the *current* state of the code is also a
+  retrospective verifier you can apply to any earlier state — and that lets
+  you ask counterfactual questions like "if we had this verifier at R4,
+  would we have made the same R5 choice?" The snapshotting cost (one git
+  repo per round) is the price of being able to run those counterfactuals.
+- snippet for later:
+
+
+
+-->
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../lectures/03-agents.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+                            <a rel="next" href="../lectures/05-grounding.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../lectures/03-agents.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+                    <a rel="next" href="../lectures/05-grounding.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+        <script type="text/javascript">
+            window.playground_copyable = true;
+        </script>
+        <script src="../elasticlunr.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../mark.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../searcher.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../clipboard.min.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../highlight.js" type="text/javascript" charset="utf-8"></script>
+        <script src="../book.js" type="text/javascript" charset="utf-8"></script>
+
+        <!-- Custom JS scripts -->
+        <script type="text/javascript" src="../src/js/asciinema-init.js"></script>
+        <script type="text/javascript" src="../src/img/heap-diagram.js"></script>
+        <script type="text/javascript" src="../src/js/sidebar-anchors.js"></script>
+        <script type="text/javascript" src="../src/js/chat-highlight.js"></script>
+    </body>
+</html>
